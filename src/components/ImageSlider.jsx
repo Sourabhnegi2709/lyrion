@@ -44,7 +44,7 @@ export default function ImageSlider() {
   return (
     <section
       aria-labelledby="featured-work-heading"
-      className="overflow-hidden bg-charcoal py-20 text-white sm:py-24 lg:py-28"
+      className="overflow-hidden bg-[#fcefc3] py-20 text-white sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-orange-300">
@@ -54,12 +54,12 @@ export default function ImageSlider() {
         <div className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <h2
             id="featured-work-heading"
-            className="max-w-3xl text-balance text-[clamp(2.5rem,5vw,5rem)] font-medium leading-[1.02] tracking-[-0.06em]"
+            className="max-w-3xl text-black text-[clamp(2.5rem,5vw,5rem)] font-medium leading-[1.02] tracking-[-0.06em]"
           >
             A closer look at{" "}
-            <span className="font-medium italic text-orange-300">what we create.</span>
+            <span className="font-medium  text-orange-300">what we create.</span>
           </h2>
-          <p className="max-w-sm text-sm leading-6 text-white/60 sm:text-base">
+          <p className="max-w-sm text-sm leading-6 text-black sm:text-base">
             Bold ideas, brought to life through thoughtful visuals and
             unforgettable stories.
           </p>

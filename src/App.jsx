@@ -29,7 +29,6 @@ const App = () => {
     <Router>
       <ScrollToTop />
       <Navbar/>
-      {/* <CustomCursor /> */}
       <GoToTop />
 
       {/* {showLoader && <LogoLoader onComplete={() => setShowLoader(false)} />} */}

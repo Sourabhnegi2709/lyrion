@@ -1,9 +1,11 @@
 
-
+import React from "react";
+import Three from "../threed/Three";
 export default function Portfolio(){
     return(
         <div>
-            <h1>contact</h1>
+           
+            <Three />
         </div>
     )
 }

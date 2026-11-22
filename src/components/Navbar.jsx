@@ -6,14 +6,11 @@ import { FaAngleDown } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { FaFacebook, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import HeadroomModule from "react-headroom";
-
-const Headroom = HeadroomModule.default ?? HeadroomModule;
 
 const dropdownConfigs = {
     services: {
         label: "Services",
-        to: "/service",
+        to: "#",
         items: [
             { to: "/cinematography", label: "Film & Cinematography"},
             { to: "/commercial", label: "Commercial Production"},
@@ -22,7 +19,7 @@ const dropdownConfigs = {
     },
     work: {
         label: "Work",
-        to: "/work",
+        to: "#",
         items: [
             { to: "/portfolio", label: "Portfolio" },
             { to: "/gallery", label: "Gallery" },
@@ -150,32 +147,16 @@ export default function Navbar() {
     return (
         <>
             {/* ================= NAVBAR ================= */}
-            <Headroom
-                pinStart={120}
-                upTolerance={8}
-                downTolerance={8}
-                wrapperStyle={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    zIndex: 9999,
-                }}
-                style={{ top: "1rem", zIndex: 9999 }}
-            >
+            <div className="fixed backdrop-blur-sm inset-x-0 top-4 z-[9999]">
             <nav
                 ref={scope}
-                className="relative mx-auto w-[calc(100%-2rem)] max-w-7xl"
+                className="relative mx-auto  w-[calc(100%-2rem)] max-w-7xl"
             >
                 <div className="relative flex h-16 items-center justify-between">
                     {/* BRAND */}
                     <Link
                         to="/"
-                        className={`nav-animate-item flex items-center gap-2 ${
-                            isHome
-                                ? "text-white drop-shadow-[0_1px_4px_rgba(54,69,79,0.7)]"
-                                : "text-charcoal"
-                        }`}
+                        className="nav-animate-item flex items-center gap-2  text-[#F04C0B] drop-shadow-[0_1px_4px_rgba(54,69,79,0.7)] "
                     >
                         <span className="text-xl font-black tracking-[-0.06em] sm:text-2xl">
                             LYRION
@@ -213,24 +194,23 @@ export default function Navbar() {
                                     onMouseEnter={() => setDesktopDropdown(key)}
                                     onMouseLeave={() => setDesktopDropdown(null)}
                                 >
-                                <NavLink
-                                    to={config.to}
-                                    onClick={() => setDesktopDropdown(null)}
-                                    className={({ isActive }) =>
-                                        `nav-animate-item flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${isActive || isGroupActive
+                                <button
+                                    type="button"
+                                    onClick={() => setDesktopDropdown(key)}
+                                    className={`nav-animate-item flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                                        isGroupActive
                                             ? "text-orange-600"
                                             : "text-charcoal hover:text-gold"
-                                        }`
-                                    }
+                                    }`}
                                     aria-haspopup="true"
-                                        aria-expanded={desktopDropdown === key}
-                                    >
+                                    aria-expanded={desktopDropdown === key}
+                                >
                                         {config.label}
                                         <FaAngleDown
                                             className={`transition-transform duration-300 ${desktopDropdown === key ? "rotate-180" : ""
                                                 }`}
                                         />
-                                    </NavLink>
+                                </button>
 
                                     {/* DROPDOWN PANEL */}
                                     <div
@@ -266,12 +246,12 @@ export default function Navbar() {
                         className={({ isActive }) =>
                             `nav-animate-item hidden items-center rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-200 lg:flex ${isActive
                                 ? "bg-gold text-charcoal"
-                                : "bg-charcoal text-white hover:bg-gold"
+                                : "bg-[#F04C0B] text-white hover:bg-white hover:text-black"
                             }`
                         }
                     >
                         Contact Us
-                        <span aria-hidden="true" className="ml-2 text-base leading-none">↗</span>
+                        {/* <span aria-hidden="true" className="ml-2 text-base leading-none">↗</span> */}
                     </NavLink>
 
                     {/* HAMBURGER */}
@@ -288,7 +268,7 @@ export default function Navbar() {
                     </button>
                 </div>
             </nav>
-            </Headroom>
+            </div>
 
             {/* ================= BACKDROP ================= */}
             <button
@@ -329,25 +309,20 @@ export default function Navbar() {
                         About
                     </Link>
 
-                    {/* Mobile Dropdowns — label navigates, chevron toggles the
-              accordion. No more duplicate hardcoded "Printing" link. */}
+                    {/* Mobile dropdowns */}
                     {Object.entries(dropdownConfigs).map(([key, config]) => (
                         <div key={key} className="border-b">
-                            <div className="nav-animate-item flex items-center justify-between py-3">
-                                <Link to={config.to} className="flex-1" onClick={closeMobile}>
+                            <button
+                                type="button"
+                                onClick={() => toggleMobile(key)}
+                                aria-expanded={mobileDropdown === key}
+                                className="nav-animate-item flex w-full items-center justify-between py-3 text-left"
+                            >
                                     {config.label}
-                                </Link>
-                                <button
-                                    onClick={() => toggleMobile(key)}
-                                    aria-label={`Toggle ${config.label} submenu`}
-                                    aria-expanded={mobileDropdown === key}
-                                    className="p-1"
-                                >
-                                    <FaAngleDown
-                                        className={`transition ${mobileDropdown === key ? "rotate-180" : ""}`}
-                                    />
-                                </button>
-                            </div>
+                                <FaAngleDown
+                                    className={`transition ${mobileDropdown === key ? "rotate-180" : ""}`}
+                                />
+                            </button>
 
                             <div
                                 ref={(el) => {

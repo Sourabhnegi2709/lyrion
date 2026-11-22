@@ -45,6 +45,7 @@ const Gallery = () => {
         title="Frames That Speak"
         subtitle="Stills, behind-the-scenes moments and photography from our sets and studio."
         image={heroImages.gallery}
+        theme="peach"
       />
 
       <section className="px-6 py-28">

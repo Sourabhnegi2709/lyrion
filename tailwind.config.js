@@ -42,6 +42,12 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Inter", "sans-serif"],
+        serif: ["Inter", "sans-serif"],
+        mono: ["Inter", "sans-serif"],
+        display: ["Bebas Neue", "sans-serif"],
+      },
       colors: {
         charcoal: palette.charcoal,
         "soft-gray": palette.softGray,

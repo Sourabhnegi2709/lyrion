@@ -24,10 +24,14 @@ const Reveal = ({
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const targets = stagger ? ref.current.children : ref.current;
+      const horizontalOffset = window.matchMedia("(min-width: 640px)").matches
+        ? x
+        : 0;
+
       gsap.from(targets, {
         opacity: 0,
         y,
-        x,
+        x: horizontalOffset,
         duration,
         delay,
         stagger,

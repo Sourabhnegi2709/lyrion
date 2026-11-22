@@ -1,4 +1,5 @@
 // src/pages/Contact.jsx
+import { useState } from "react";
 import {
   FaEnvelope,
   FaPhoneAlt,
@@ -39,13 +40,16 @@ const faqs = [
 ];
 
 const Contact = () => {
+  const [openFaq, setOpenFaq] = useState(0);
+
   return (
-    <main className="bg-black text-white">
+    <main className="bg-white text-[#202124]">
       <PageHero
         eyebrow="Contact"
         title="Let's Create Together"
         subtitle="Tell us about your idea. We would love to hear it and help bring it to life."
         image={heroImages.contact}
+        theme="peach"
       />
 
       <section className="px-6 py-28">
@@ -53,25 +57,25 @@ const Contact = () => {
           {/* left: info */}
           <Reveal stagger={0.12} x={-40} y={0} className="space-y-5 lg:col-span-2">
             <div className="mb-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">
                 Get in touch
               </p>
               <h2 className="mt-4 text-3xl font-bold md:text-4xl">
                 We'd love to hear from you
               </h2>
-              <p className="mt-4 text-gray-400">
+              <p className="mt-4 text-gray-600">
                 Have a project, a collaboration or just a question? Reach out using
                 the details below or fill in the form.
               </p>
             </div>
 
             <ContactInfoCard icon={FaEnvelope} title="Email">
-              <a href={`mailto:${contactInfo.email}`} className="hover:text-amber-400">
+              <a href={`mailto:${contactInfo.email}`} className="transition-colors hover:text-[#F04C0B]">
                 {contactInfo.email}
               </a>
             </ContactInfoCard>
             <ContactInfoCard icon={FaPhoneAlt} title="Phone">
-              <a href={`tel:${contactInfo.phone}`} className="hover:text-amber-400">
+              <a href={`tel:${contactInfo.phone}`} className="transition-colors hover:text-[#F04C0B]">
                 {contactInfo.phone}
               </a>
             </ContactInfoCard>
@@ -88,7 +92,7 @@ const Contact = () => {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition hover:-translate-y-1 hover:border-amber-400 hover:bg-amber-400 hover:text-black"
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-[#000]/20 text-[#36454F] transition hover:-translate-y-1 hover:border-[#F04C0B] hover:bg-[#F04C0B] hover:text-white"
                 >
                   <Icon />
                 </a>
@@ -105,36 +109,59 @@ const Contact = () => {
 
       {/* MAP */}
       <section className="px-6 pb-28">
-        <Reveal className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-white/10">
+        <Reveal className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#F6A985]/50 shadow-lg">
           <iframe
             title="Lyrion Studio location"
             src="https://www.google.com/maps?q=New+Delhi&output=embed"
-            className="h-[420px] w-full grayscale invert-[90%] contrast-[90%]"
+            className="h-[420px] w-full"
             loading="lazy"
           />
         </Reveal>
       </section>
 
       {/* FAQ */}
-      <section className="bg-neutral-950 px-6 py-28">
+      <section className="bg-[#FFF1E8] px-6 py-28">
         <div className="mx-auto max-w-4xl">
-          <Reveal className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-400">
+          <div className="mb-12 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#000]">
               FAQ
             </p>
             <h2 className="mt-4 text-3xl font-bold md:text-5xl">Quick Answers</h2>
-          </Reveal>
-          <Reveal stagger={0.12} className="space-y-4">
-            {faqs.map((f) => (
-              <div
-                key={f.q}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-amber-400/50"
-              >
-                <h3 className="text-lg font-semibold">{f.q}</h3>
-                <p className="mt-2 text-gray-400">{f.a}</p>
-              </div>
-            ))}
-          </Reveal>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((f, index) => {
+              const isOpen = openFaq === index;
+              const answerId = `contact-faq-answer-${index}`;
+
+              return (
+                <article
+                  key={f.q}
+                  className="rounded-2xl text-black border border-[#F6A985]/40 bg-white p-6 transition hover:border-[#F04C0B]/60"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() =>
+                      setOpenFaq((current) => (current === index ? null : index))
+                    }
+                    className="flex w-full items-center justify-between gap-4 text-left"
+                  >
+                    <span className="text-lg font-semibold">{f.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F04C0B]/10 text-lg font-semibold text-[#F04C0B]"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+                  <div id={answerId} hidden={!isOpen}>
+                    <p className="mt-3 pr-12 text-gray-600">{f.a}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
     </main>

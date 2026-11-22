@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 
-import ShimmerText from "../components/ShimmerText";
-import DecorativeUnderline from "../components/DecorativeUnderline";
+// import ShimmerText from "../components/ShimmerText";
+// import DecorativeUnderline from "../components/DecorativeUnderline";
 
 const tabs = [
   {
@@ -9,8 +9,8 @@ const tabs = [
     tag: "What We Do",
     label: "Our Mission",
     emoji: "🚀",
-    accent: "#d4af37",
-    accentLight: "#dfe6e9",
+    accent: "#F04C0B",
+    accentLight: "#FFF1E8",
     content:
       "We are on a mission to satisfy all our valuable clients through high-quality and result-oriented Digital Design and Branding Services across the globe.",
     image:
@@ -27,8 +27,8 @@ const tabs = [
     tag: "Where We're Headed",
     label: "Our Vision",
     emoji: "👁️",
-    accent: "#d4af37",
-    accentLight: "#dfe6e9",
+    accent: "#F04C0B",
+    accentLight: "#FFF1E8",
     content:
       "Our vision is to break the digital world with innovation and powerful creative solutions.",
     image:
@@ -69,24 +69,19 @@ export default function Mission() {
   const imgRef = useAnimateIn(activeTab);
 
   return (
-    <section className="bg-soft-gray py-16 md:py-20 px-4">
+    <section className="bg-[#FFF1E8] px-4 py-16 text-[#202124] md:py-20">
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
         <div className="text-center mb-10 md:mb-14">
-          <span className="text-xs uppercase tracking-widest px-4 py-1.5 bg-white border border-soft-gray rounded-full text-charcoal">
+          <span className="rounded-full border border-[#F6A985]/50 bg-white px-4 py-1.5 text-xs uppercase tracking-widest text-[#36454F]">
             Who We Are
           </span>
 
           <h2 className="text-3xl md:text-5xl font-bold mt-4 leading-tight">
             Driven by purpose,
-            <br />
-            <ShimmerText>guided by vision</ShimmerText>
+            <br />guided by vision
           </h2>
-          <DecorativeUnderline
-            width="400px" // Adjust width as needed
-            className="mt-4 mx-auto"
-            centerColor="#d4af37"
-            />
+          
         </div>
 
         {/* Tabs (scrollable on mobile) */}
@@ -101,8 +96,8 @@ export default function Mission() {
               className="flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border whitespace-nowrap transition-all"
               style={{
                 background: activeTab === tab.id ? tab.accent : "#ffffff",
-                color: "#36454f",
-                borderColor: activeTab === tab.id ? tab.accent : "#dfe6e9",
+                color: activeTab === tab.id ? "#ffffff" : "#36454F",
+                borderColor: activeTab === tab.id ? tab.accent : "#F6A985",
               }}
             >
               {tab.emoji} {tab.label}
@@ -111,7 +106,7 @@ export default function Mission() {
         </div>
 
         {/* Main Card */}
-        <div className="grid md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-xl">
+        <div className="grid overflow-hidden rounded-3xl border border-[#F6A985]/40 bg-white shadow-xl md:grid-cols-2">
           {/* Content */}
           <div
             ref={contentRef}
@@ -132,7 +127,7 @@ export default function Mission() {
                 {active.label}
               </h3>
 
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
+              <p className="mb-6 text-sm leading-relaxed text-gray-600 md:text-base">
                 {active.content}
               </p>
             </div>
@@ -151,7 +146,7 @@ export default function Mission() {
                   >
                     {s.value}
                   </div>
-                  <div className="text-xs text-charcoal">{s.label}</div>
+                  <div className="text-xs text-[#36454F]">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -177,7 +172,7 @@ export default function Mission() {
             />
 
             {/* Text overlay */}
-            <div className="absolute bottom-4 left-4 right-4 bg-white/20 backdrop-blur-md p-4 rounded-xl">
+            <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-black/45 p-4 backdrop-blur-md">
               <p className="text-white text-sm md:text-lg font-semibold">
                 "{active.label} — shaping tomorrow."
               </p>
@@ -188,15 +183,18 @@ export default function Mission() {
         {/* Dots */}
         <div className="flex justify-center gap-2 mt-6">
           {tabs.map((tab) => (
-            <span
+            <button
               key={tab.id}
+              type="button"
+              aria-label={`Show ${tab.label}`}
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className="cursor-pointer transition-all duration-300"
+              className="cursor-pointer rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F04C0B]"
               style={{
                 width: activeTab === tab.id ? "24px" : "10px",
                 height: "10px",
                 borderRadius: "999px",
-                background: activeTab === tab.id ? tab.accent : "#dfe6e9",
+                background: activeTab === tab.id ? tab.accent : "#F6A985",
               }}
             />
           ))}

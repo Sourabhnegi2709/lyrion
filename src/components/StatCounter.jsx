@@ -28,9 +28,9 @@ const StatCounter = ({ value, suffix = "", label }) => {
   return (
     <div
       ref={wrap}
-      className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur transition hover:border-amber-400/50"
+      className="rounded-2xl border border-white/10 bg-[#F04C0B] p-8 text-center backdrop-blur transition hover:border-amber-400/50"
     >
-      <div ref={num} className="text-4xl font-extrabold text-amber-400 md:text-5xl">
+      <div ref={num} className="text-4xl font-extrabold text-white md:text-5xl">
         0{suffix}
       </div>
       <p className="mt-3 text-sm uppercase tracking-widest text-gray-400">{label}</p>

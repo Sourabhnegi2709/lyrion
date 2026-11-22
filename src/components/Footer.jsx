@@ -18,8 +18,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const WORD = "lyrion";
 const WORD_GLOW_COLORS = ["#d4af37"];
-
-
+const quickLinks = [
+    { to: "/", label: "Home" },
+    { to: "/about", label: "About" },
+    { to: "/cinematography", label: "Cinematography" },
+    { to: "/commercial", label: "Commercial" },
+    { to: "/production", label: "Production" },
+    { to: "/work", label: "Work" },
+    { to: "/gallery", label: "Gallery" },
+    { to: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
     const sliderRef = useRef(null);
@@ -133,17 +141,17 @@ export default function Footer() {
     const closeModal = () => setSelectedBadge(null);
 
     return (
-        <footer className="bg-charcoal text-soft-gray border-t border-soft-gray/20">
+        <footer className="bg-[#FBF0E9]   text-soft-gray border-t border-black/60">
             {/* ── MIDDLE SECTION ──────────────────────────────────────── */}
 
-            <section className="bg-charcoal text-white border-t border-soft-gray/20">
+            <section className="bg-[#FBF0E9] text-black border-t border-soft-gray/20">
                 <div className="max-w-[90%] mx-auto px-6 py-12">
-                    <div className="flex flex-col md:flex-row lg:flex-row items-center justify-between gap-12">
+                    <div className="grid grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.2fr_auto] lg:items-start lg:gap-8">
                         {/* Logo + rating */}
-                        <div className="flex flex-col items-center space-y-4 text-center lg:items-start lg:text-left">
+                        <div className="flex flex-col items-center space-y-4 text-center sm:items-start sm:text-left">
                             <Link
                                 to="/"
-                                className="text-white text-xl lg:text-2xl font-black tracking-wide"
+                                className=" text-xl lg:text-2xl font-black tracking-wide"
                             >
                                 LYRION FRAME ART
                             </Link>
@@ -151,7 +159,7 @@ export default function Footer() {
                             <div className="flex justify-center gap-1 text-2xl text-yellow-400 lg:justify-start">
                                 ★ ★ ★ ★ ★
                             </div>
-                            <p className="text-base text-soft-gray max-w-sm">
+                            <p className="text-base  max-w-sm">
                                 Overall client rating is <b>4.9 out of 8,500</b> clients for
                                 Lyrion Frame Art.
                             </p>
@@ -159,28 +167,28 @@ export default function Footer() {
 
                         {/* Follow Us */}
                         <div>
-                            <h3 className="text-white text-xl font-semibold  mb-5">
+                            <h3 className=" text-xl font-semibold  mb-5">
                                 Follow Us
                             </h3>
                             <div className="flex flex-col gap-3 text-lg">
                                 {[
                                     {
-                                        href: "https://x.com/Revagraphics",
+                                        href: "#",
                                         icon: <FaXTwitter size={22} />,
                                         label: "Twitter",
                                     },
                                     {
-                                        href: "https://www.instagram.com/werevagraphics/",
+                                        href: "#",
                                         icon: <FaInstagram size={22} />,
                                         label: "Instagram",
                                     },
                                     {
-                                        href: "https://www.facebook.com/werevagraphics",
+                                        href: "#",
                                         icon: <FaFacebook size={22} />,
                                         label: "Facebook",
                                     },
                                     {
-                                        href: "https://www.linkedin.com/company/werevagraphics",
+                                        href: "#",
                                         icon: <FaLinkedin size={22} />,
                                         label: "LinkedIn",
                                     },
@@ -190,11 +198,29 @@ export default function Footer() {
                                         href={href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group flex items-center gap-3 text-soft-gray hover:text-gold transition-all duration-300 hover:scale-105"
+                                        className="group flex items-center gap-3 text-black hover:text-gold transition-all duration-300 hover:scale-105"
                                     >
                                         {icon}
                                         <span className="font-medium">{label}</span>
                                     </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Quick Links */}
+                        <div>
+                            <h3 className="mb-5 text-xl font-semibold">
+                                Quick Links
+                            </h3>
+                            <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                                {quickLinks.map(({ to, label }) => (
+                                    <Link
+                                        key={to}
+                                        to={to}
+                                        className="font-medium text-black transition-colors hover:text-[#F04C0B]"
+                                    >
+                                        {label}
+                                    </Link>
                                 ))}
                             </div>
                         </div>
@@ -231,10 +257,10 @@ export default function Footer() {
                         </div> */}
 
                         {/* CTA */}
-                        <div>
+                        <div className="justify-self-center lg:justify-self-end">
                             <Link
                                 to="/contact"
-                                className="inline-block bg-gold px-8 py-4 rounded-xl font-semibold text-sm text-charcoal transition-all duration-300 shadow-lg hover:shadow-gold/40 hover:scale-105"
+                                className="inline-block bg-[#F04C0B] px-8 py-4 rounded-xl font-semibold text-sm  transition-all duration-300 shadow-lg hover:shadow-gold/40 hover:scale-105"
                             >
                                 Contact Us →
                             </Link>
@@ -300,13 +326,13 @@ export default function Footer() {
             </section> */}
 
             {/* -------------- BOTTOM BAR ----------- */}
-            <div className="bg-charcoal border-t border-soft-gray/20">
-                <div className="max-w-[90%] mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+            <div className="bg-[#FBF0E9] border-t border-soft-gray/20">
+                <div className="max-w-[90%] mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-black">
                     <p>
                         © {new Date().getFullYear()}{" "}
                         <Link
                             to="/"
-                            className="hover:text-orange-400 transition-colors text-zinc-400"
+                            className="hover:text-orange-400 transition-colors text-[#F04C0B] font-medium"
                         >
                             Lyrion Frame Art
                         </Link>{" "}
@@ -319,7 +345,7 @@ export default function Footer() {
                         </span>{" "}
                         by{" "}
                         <span className="text-gold font-medium">
-                            Lyrion Frame Art
+                            Sourabh
                         </span>
                     </p>
                 </div>

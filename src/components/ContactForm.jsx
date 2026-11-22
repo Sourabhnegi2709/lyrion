@@ -15,7 +15,7 @@ const projectTypes = [
 const initial = { name: "", email: "", phone: "", type: projectTypes[0], message: "" };
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white placeholder-gray-500 outline-none transition focus:border-amber-400 focus:bg-white/10";
+  "w-full rounded-xl border border-[#36454F]/20 bg-white px-5 py-4 text-black placeholder-gray-500 outline-none transition focus:border-[#F04C0B] focus:ring-4 focus:ring-[#F04C0B]/10";
 
 const ContactForm = () => {
   const [form, setForm] = useState(initial);
@@ -66,16 +66,16 @@ const ContactForm = () => {
     return (
       <div
         ref={successRef}
-        className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-amber-400/30 bg-white/5 p-10 text-center"
+        className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-[#F6A985]/50 bg-white p-10 text-center shadow-lg"
       >
-        <FaCheckCircle className="text-6xl text-amber-400" />
-        <h3 className="mt-6 text-3xl font-bold text-white">Message Sent!</h3>
-        <p className="mt-3 max-w-sm text-gray-400">
+        <FaCheckCircle className="text-6xl text-[#F04C0B]" />
+        <h3 className="mt-6 text-3xl font-bold text-[#202124]">Message Sent!</h3>
+        <p className="mt-3 max-w-sm text-gray-600">
           Thank you for reaching out. Our team will get back to you within 24 hours.
         </p>
         <button
           onClick={() => setSent(false)}
-          className="mt-8 rounded-full border border-amber-400 px-8 py-3 font-semibold text-amber-400 transition hover:bg-amber-400 hover:text-black"
+          className="mt-8 rounded-full border border-[#F04C0B] px-8 py-3 font-semibold text-[#F04C0B] transition hover:bg-[#F04C0B] hover:text-white"
         >
           Send Another
         </button>
@@ -87,7 +87,7 @@ const ContactForm = () => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-white/10 bg-neutral-900/80 p-8 backdrop-blur md:p-10"
+      className="space-y-5 rounded-2xl border border-[#F6A985]/40 bg-white p-8 shadow-xl md:p-10"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <div>
@@ -128,7 +128,7 @@ const ContactForm = () => {
           className={`${inputClass} appearance-none`}
         >
           {projectTypes.map((t) => (
-            <option key={t} value={t} className="bg-neutral-900">
+            <option key={t} value={t} className="bg-white text-black">
               {t}
             </option>
           ))}
@@ -150,7 +150,7 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={loading}
-        className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-amber-400 px-8 py-4 font-bold uppercase tracking-wider text-black transition hover:bg-amber-300 disabled:opacity-60"
+        className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#F04C0B] px-8 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-[#d94008] disabled:opacity-60"
       >
         {loading ? "Sending..." : "Send Message"}
         <FaPaperPlane className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />

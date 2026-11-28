@@ -67,14 +67,14 @@ const BannerTitle = () => {
     }, []);
 
     return (
-        <section className="relative flex h-[34svh] items-center justify-center overflow-hidden sm:h-[58vh] lg:h-[65vh]">
+        <section className="relative flex h-[30svh] items-center justify-center overflow-hidden sm:h-[58vh] lg:h-[65vh]">
 
             <GrainBackground />
            
 
             <h1
                 ref={titleRef}
-                className="select-none text-center text-[clamp(2rem,8vw,5.5rem)] font-black uppercase !tracking-tight leading-[0.9] text-white sm:text-6xl md:text-7xl"
+                className="select-none text-center text-[clamp(2.5rem,11vw,4rem)] font-black uppercase !tracking-tight leading-[0.9] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)] sm:text-6xl md:text-7xl"
             >
                 CREATIVE
                 <br />

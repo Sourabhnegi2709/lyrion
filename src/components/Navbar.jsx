@@ -282,19 +282,19 @@ export default function Navbar() {
             {/* ================= MOBILE SIDEBAR ================= */}
             <aside
                 ref={mobileMenuRef}
-                className={`fixed hamburger right-0 top-0 h-full w-[85%] max-w-sm z-[99999] bg-white shadow-2xl transition-transform duration-500 flex flex-col ${mobileOpen ? "translate-x-0" : "translate-x-full"
+                className={`fixed hamburger right-0 top-0 h-full w-[85%] max-w-sm z-[99999] bg-white text-[#F04C0B] shadow-2xl transition-transform duration-500 flex flex-col ${mobileOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             >
                 <div className="flex justify-between items-center p-6 border-b">
                     <Link
                         to="/"
-                        className="text-charcoal text-base font-black tracking-wide"
+                        className="text-[#F04C0B] text-base font-black tracking-wide"
                         onClick={closeMobile}
                     >
                         LYRION FRAME ART
                     </Link>
                     <HiX
-                        className="text-3xl cursor-pointer"
+                        className="text-3xl cursor-pointer text-[#F04C0B]"
                         onClick={closeMobile}
                         aria-label="Close menu"
                     />
@@ -335,7 +335,7 @@ export default function Navbar() {
                                     <Link
                                         key={item.to}
                                         to={item.to}
-                                        className="nav-animate-item block pl-4 py-2 text-slate-600"
+                                        className="nav-animate-item block pl-4 py-2 text-[#F04C0B]"
                                         onClick={closeMobile}
                                     >
                                         {item.label}
@@ -355,7 +355,7 @@ export default function Navbar() {
                     <div className="flex justify-center items-center gap-6 text-2xl">
                         <a
                             href="https://x.com/Revagraphics"
-                            className="text-charcoal hover:text-gold transition-all duration-300 hover:scale-110"
+                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Twitter"
@@ -364,7 +364,7 @@ export default function Navbar() {
                         </a>
                         <a
                             href="https://www.instagram.com/werevagraphics/"
-                            className="text-charcoal hover:text-gold transition-all duration-300 hover:scale-110"
+                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Instagram"
@@ -373,7 +373,7 @@ export default function Navbar() {
                         </a>
                         <a
                             href="https://www.facebook.com/werevagraphics"
-                            className="text-charcoal hover:text-gold transition-all duration-300 hover:scale-110"
+                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Facebook"
@@ -382,7 +382,7 @@ export default function Navbar() {
                         </a>
                         <a
                             href="https://www.linkedin.com/company/werevagraphics"
-                            className="text-charcoal hover:text-gold transition-all duration-300 hover:scale-110"
+                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
                             target="_blank"
                             rel="noopener noreferrer"
                             title="LinkedIn"

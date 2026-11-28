@@ -83,7 +83,7 @@ export default function Cards() {
 
           {/* FAN CARDS */}
           <div className="lg:col-span-7 flex justify-center mt-10 lg:mt-0">
-            <div className="relative w-[260px] sm:w-[320px] lg:w-[380px] h-[420px] sm:h-[460px] lg:h-[500px]">
+            <div className="relative w-[240px] sm:w-[320px] lg:w-[380px] h-[400px] sm:h-[460px] lg:h-[500px]">
               {testimonials.map((t, i) => {
                 const total = testimonials.length;
                 let offset = i - active;
@@ -103,8 +103,8 @@ export default function Cards() {
 
                       // ✅ Responsive fan spacing
                       transform: `
-                  translateX(${offset * (window.innerWidth < 640 ? 40 : 80)}px)
-                  translateY(${Math.abs(offset) * (window.innerWidth < 640 ? -15 : -25)}px)
+                  translateX(${offset * (window.innerWidth < 640 ? 34 : 80)}px)
+                  translateY(${Math.abs(offset) * (window.innerWidth < 640 ? -13 : -25)}px)
                   rotate(${offset * (window.innerWidth < 640 ? 8 : 12)}deg)
                   scale(${offset === 0 ? 1 : 0.9})
                 `,
@@ -117,9 +117,9 @@ export default function Cards() {
                     }}
                   >
                     {/* CARD */}
-                    <div className="bg-[#F04C0B] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-lg border border-white h-full w-full flex flex-col justify-between hover:shadow-2xl transition">
+                    <div className="bg-[#F04C0B] rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-lg border border-white h-full w-full flex flex-col justify-between hover:shadow-2xl transition">
                       <div>
-                        <div className="text-4xl sm:text-5xl text-white/60 mb-3">
+                        <div className="text-3xl sm:text-5xl text-white/60 mb-3">
                           “
                         </div>
 
@@ -128,7 +128,7 @@ export default function Cards() {
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3 sm:gap-4 mt-6">
+                      <div className="flex items-center gap-3 sm:gap-4 mt-4 sm:mt-6">
                         <img
                           src={t.img}
                           alt={t.name}

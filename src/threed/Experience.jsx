@@ -15,38 +15,67 @@ const IMAGE_URL = [
     imageThree,
 ];
 
+const DEFAULT_CARDS = IMAGE_URL.map((image) => ({ image }));
 const CARD_H = 2;
 const CARD_W = 1.5;
 const RADIUS = 3;
-const TotalCard = IMAGE_URL.length;
 const MAX_ROTATION_X = THREE.MathUtils.degToRad(8);
 const MAX_ROTATION_Y = THREE.MathUtils.degToRad(6);
 const DRAG_ROTATION_SPEED = 0.008;
 const WHEEL_ROTATION_SPEED = 0.003;
 
-const Card = ({ texture, index, radius, cardWidth, cardHeight }) => {
-    const angle = (index / TotalCard) * Math.PI * 2;
+const Card = ({
+    texture,
+    project,
+    index,
+    totalCards,
+    radius,
+    cardWidth,
+    cardHeight,
+    canvas,
+    onSelect,
+}) => {
+    const angle = (index / totalCards) * Math.PI * 2;
     const x = Math.cos(angle) * radius;
     const z = Math.sin(angle) * radius;
 
     return (
-        <mesh position={[x, 0, z]} rotation={[0, Math.PI / 2 - angle, 0]}>
+        <mesh
+            position={[x, 0, z]}
+            rotation={[0, Math.PI / 2 - angle, 0]}
+            onClick={onSelect ? (event) => {
+                event.stopPropagation();
+                onSelect(project);
+            } : undefined}
+            onPointerOver={onSelect ? () => {
+                canvas.style.cursor = "pointer";
+            } : undefined}
+            onPointerOut={onSelect ? () => {
+                canvas.style.cursor = "";
+            } : undefined}
+        >
             <planeGeometry args={[cardWidth, cardHeight]} />
             <meshBasicMaterial map={texture} side={THREE.DoubleSide} />
         </mesh>
     );
 };
 
-const Experience = () => {
-    const textures = useTexture(IMAGE_URL);
+const Experience = ({ projects, onSelect }) => {
+    const cards = projects ?? DEFAULT_CARDS;
+    const imageUrls = useMemo(() => cards.map((project) => project.image), [cards]);
+    const textures = useTexture(imageUrls);
     const groupRef = useRef(null);
     const targetRotationYRef = useRef(0);
     const dragStartRef = useRef(null);
     const { gl, size } = useThree();
     const isMobile = size.width < 640;
     const radius = isMobile ? 1.5 : RADIUS;
-    const cardWidth = isMobile ? 1.2 : CARD_W;
-    const cardHeight = isMobile ? 1.5 : CARD_H;
+    const cardWidth = onSelect
+        ? (isMobile ? 1.55 : 2)
+        : (isMobile ? 1.2 : CARD_W);
+    const cardHeight = onSelect
+        ? (isMobile ? 1.16 : 1.5)
+        : (isMobile ? 1.5 : CARD_H);
 
     useMemo(() => {
         textures.forEach((tex) => {
@@ -135,12 +164,16 @@ const Experience = () => {
         <group ref={groupRef}>
             {textures.map((texture, index) => (
                 <Card
-                    key={index}
+                    key={cards[index].id ?? index}
                     texture={texture}
+                    project={cards[index]}
                     index={index}
+                    totalCards={cards.length}
                     radius={radius}
                     cardWidth={cardWidth}
                     cardHeight={cardHeight}
+                    canvas={gl.domElement}
+                    onSelect={onSelect}
                 />
             ))}
         </group>

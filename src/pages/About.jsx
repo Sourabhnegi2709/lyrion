@@ -201,16 +201,23 @@ const About = () => {
       </section> */}
 
       {/* TEAM */}
-      <section className="px-6 py-28 bg-[#fff]">
+      <section className="bg-[#fff] px-4 py-16 sm:px-6 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="The Crew"
             title="Meet the Creative Minds"
             // subtitle="A passionate team of storytellers behind every frame."
           />
-          <Reveal stagger={0.15} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal
+            stagger={0.15}
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+          >
             {team.map((m) => (
-              <TeamCard key={m.name} {...m} />
+              <TeamCard
+                key={m.name}
+                {...m}
+                className="w-[76vw] max-w-[18rem] flex-none snap-start sm:w-auto sm:max-w-none"
+              />
             ))}
           </Reveal>
         </div>

@@ -62,13 +62,13 @@ export default function Showreel() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="-mx-3 grid grid-cols-1 gap-4 sm:mx-0 sm:grid-cols-2 lg:grid-cols-4">
           {reels.map((reel, index) => (
             <article
               key={reel.title}
               tabIndex={0}
               aria-label={`${reel.title} preview. Focus or hover to play muted.`}
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-800 outline-none focus-visible:ring-2 focus-visible:ring-[#F04C0B] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0B0D]"
+              className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-neutral-800 outline-none focus-visible:ring-2 focus-visible:ring-[#F04C0B] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0B0D] sm:aspect-[4/5] sm:rounded-2xl"
               onMouseEnter={() => setActiveIndex(index)}
               onMouseLeave={() =>
                 setActiveIndex((current) => (current === index ? null : current))

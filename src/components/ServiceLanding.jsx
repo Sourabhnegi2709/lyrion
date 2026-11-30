@@ -6,10 +6,17 @@ import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { projects } from "./siteData";
+import fallbackImage from "../assets/portfolio-fallback.svg";
+
+const handleImageError = (event) => {
+  if (event.currentTarget.dataset.fallbackApplied) return;
+  event.currentTarget.dataset.fallbackApplied = "true";
+  event.currentTarget.src = fallbackImage;
+};
 
 function FrameSequence({ frames, kicker, title, description }) {
   return (
-    <section className="overflow-hidden bg-white px-6 py-24 text-[#202124] md:py-32">
+    <section className="overflow-hidden bg-white px-6 py-16 text-[#202124] sm:py-20 md:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         <Reveal x={-35} y={0}>
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">
@@ -32,13 +39,16 @@ function FrameSequence({ frames, kicker, title, description }) {
             <figure
               key={frame.id}
               className={`group relative overflow-hidden border border-black/10 bg-black ${
-                index === 0 ? "col-span-2 aspect-[16/8]" : "aspect-[4/5]"
+                index === 0
+                  ? "col-span-2 aspect-[4/3] sm:aspect-[16/8]"
+                  : "aspect-[4/5]"
               }`}
             >
               <img
                 src={frame.image}
                 alt={frame.title}
                 loading="lazy"
+                onError={handleImageError}
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
@@ -72,10 +82,11 @@ export default function ServiceLanding({ page }) {
         title={page.title}
         subtitle={page.subtitle}
         image={page.image}
+        fallbackImage={fallbackImage}
         theme="peach"
       />
 
-      <section className="px-6 py-24 md:py-32">
+      <section className="px-6 py-16 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">
@@ -96,7 +107,7 @@ export default function ServiceLanding({ page }) {
 
       <FrameSequence {...page.sequence} frames={frames} />
 
-      <section className="px-6 py-24 md:py-32">
+      <section className="bg-[#fff8f4] px-6 py-16 sm:py-20 md:py-32">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow={page.capabilitiesEyebrow}
@@ -122,7 +133,7 @@ export default function ServiceLanding({ page }) {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24 md:py-32">
+      <section className="bg-white px-6 py-16 sm:py-20 md:py-32">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow={page.workEyebrow}
@@ -142,7 +153,7 @@ export default function ServiceLanding({ page }) {
         </div>
       </section>
 
-      <section className="px-6 py-24 md:py-32">
+      <section className="bg-[#fff8f4] px-6 py-16 sm:py-20 md:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="The Process"

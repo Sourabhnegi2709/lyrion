@@ -21,6 +21,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import GoToTop from "./components/GoToTop";
 import ScrollToTop from "./components/ScrollToTop";
+import LogoLoader from "./components/LogoLoader";
 
 
 const App = () => {
@@ -31,17 +32,9 @@ const App = () => {
       <Navbar/>
       <GoToTop />
 
-      {/* {showLoader && <LogoLoader onComplete={() => setShowLoader(false)} />} */}
-
       <Suspense
-        fallback={
-          <div className="min-h-screen bg-black flex items-center justify-center text-white">
-            Loading...
-          </div>
-        }
+        fallback={<LogoLoader />}
       >
-        {/* <Suspense fallback={<div className="p-10 flex items-center justify-center">Loading..</div>}> */}
-
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

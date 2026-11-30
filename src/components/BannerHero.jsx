@@ -15,7 +15,7 @@ export default function BannerHero({
     <>
       <section
         aria-label={`${agencyName} introduction`}
-        className={`relative isolate flex h-[80svh] min-h-[34rem] w-full items-end bg-neutral-950 text-white sm:h-[100svh] sm:min-h-[42rem] ${className}`}
+        className={`relative isolate flex min-h-[100svh] w-full flex-col items-stretch bg-neutral-950 text-white sm:h-[100svh] sm:min-h-[42rem] sm:flex-row sm:items-end ${className}`}
       >
         <video
           aria-hidden="true"
@@ -35,11 +35,11 @@ export default function BannerHero({
           aria-hidden="true"
           className="absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/35 to-black/20 sm:from-charcoal/40 sm:via-transparent sm:to-charcoal/20"
         />
-        <div className="absolute inset-0 z-[20]">
+        <div className="relative z-[20] h-[42svh] min-h-[17rem] w-full flex-none sm:absolute sm:inset-0 sm:h-auto">
           <Three transparent style={{ height: "100%", width: "100%" }} />
         </div>
 
-        <div className="relative z-[30] mx-auto w-full max-w-7xl px-5 pt-12 pb-8 sm:px-10 sm:pt-32 sm:pb-20 lg:px-16">
+        <div className="relative z-[30] mx-auto mt-auto w-full max-w-7xl px-5 pt-4 pb-8 sm:mt-0 sm:px-10 sm:pt-32 sm:pb-20 lg:px-16">
           <div className="max-w-6xl">
 
             <BannerTitle />

@@ -1,5 +1,6 @@
 // src/components/ProjectCard.jsx
 import { FaPlay, FaArrowRight } from "react-icons/fa";
+import fallbackImage from "../assets/portfolio-fallback.svg";
 
 const ProjectCard = ({ project, brandAccent = false, light = false }) => {
   const { title, category, year, role, description, image } = project;
@@ -20,6 +21,11 @@ const ProjectCard = ({ project, brandAccent = false, light = false }) => {
           src={image}
           alt={title}
           loading="lazy"
+          onError={(event) => {
+            if (event.currentTarget.dataset.fallbackApplied) return;
+            event.currentTarget.dataset.fallbackApplied = "true";
+            event.currentTarget.src = fallbackImage;
+          }}
           className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80" />

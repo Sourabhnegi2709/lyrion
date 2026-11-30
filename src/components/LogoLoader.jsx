@@ -1,172 +1,57 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import revaLogo from "../assets/reva-logo.svg";
+import "./LogoLoader.css";
 
-const LogoLoader = ({ onComplete }) => {
-  const containerRef = useRef(null);
-  const svgRef = useRef(null);
-  const glowRef = useRef(null);
-  const progressRef = useRef(null);
-
-  useEffect(() => {
-    const tl = gsap.timeline({
-      defaults: { ease: "expo.out" },
-      onComplete: () => {
-        // Graceful exit: dissolve, don't just vanish
-        gsap.to(svgRef.current, {
-          scale: 1.03,
-          opacity: 0,
-          filter: "blur(6px)",
-          duration: 0.7,
-          ease: "power2.inOut",
-        });
-        gsap.to(containerRef.current, {
-          opacity: 0,
-          duration: 0.8,
-          ease: "power2.inOut",
-          delay: 0.15,
-          onComplete,
-        });
-      },
-    });
-
-    // 1. Background fade-in — instant, no perceptible delay before something happens
-    tl.fromTo(
-      containerRef.current,
-      { opacity: 0 },
-      { opacity: 1, duration: 0.45, ease: "power1.out" }
-    );
-
-    // 2. Soft ambient glow breathing in behind the logo (adds life without noise)
-    if (glowRef.current) {
-      tl.fromTo(
-        glowRef.current,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 0.5, scale: 1, duration: 1.2, ease: "power2.out" },
-        "-=0.2"
-      );
-      gsap.to(glowRef.current, {
-        opacity: 0.25,
-        scale: 1.08,
-        duration: 2.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 1,
-      });
-    }
-
-    // 3. Logo entrance — restrained, grounded, no rotation/overshoot
-    tl.fromTo(
-      svgRef.current,
-      { scale: 0.94, opacity: 0, y: 16, filter: "blur(4px)" },
-      {
-        scale: 1,
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
-        duration: 1.1,
-        ease: "expo.out",
-      },
-      "-=0.55"
-    );
-
-    // 4. Letter groups — quiet stagger, blur-to-focus instead of hard pop-in
-    const letterGroups = svgRef.current?.querySelectorAll(
-      'g[id^="w"], g#R, g#E, g#V, g#A, g#g, g#r-2, g#a-2, g#p, g#h, g#i, g#c, g#s'
-    );
-    if (letterGroups?.length) {
-      tl.fromTo(
-        letterGroups,
-        { opacity: 0, y: 14, filter: "blur(3px)" },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          stagger: 0.035,
-          duration: 0.9,
-          ease: "power2.out",
-        },
-        "-=0.85"
-      );
-    }
-
-    // 5. Graphic/stroke elements — kept, slightly tightened
-    const graphicElements = svgRef.current?.querySelectorAll(
-      'g[id^="G"], g[id^="I"]'
-    );
-    if (graphicElements?.length) {
-      tl.fromTo(
-        graphicElements,
-        { strokeDashoffset: 800, opacity: 0 },
-        {
-          strokeDashoffset: 0,
-          opacity: 1,
-          duration: 1.6,
-          ease: "power2.out",
-          stagger: 0.08,
-        },
-        "-=1.4"
-      );
-    }
-
-    // 6. Progress line — thin, honest, fills across the load. This is the
-    // single biggest "product-company" tell: it tells the eye time is passing.
-    if (progressRef.current) {
-      tl.fromTo(
-        progressRef.current,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 1.6, ease: "power1.inOut" },
-        "-=1.3"
-      );
-    }
-
-    // 7. Brief, deliberate hold so the reveal doesn't feel rushed
-    tl.to({}, { duration: 0.35 });
-
-    return () => tl.kill();
-  }, [onComplete]);
-
-  return (
+const LogoLoader = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+    className="fixed inset-0 z-[10000] grid min-h-[100svh] place-items-center overflow-hidden bg-[#0b0b0d] px-6 text-white"
+  >
     <div
-      ref={containerRef}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-white overflow-hidden"
-    >
-      <div className="flex flex-col items-center relative">
-        {/* Ambient glow */}
-        <div
-          ref={glowRef}
-          className="absolute inset-0 -z-10 blur-3xl rounded-full opacity-0"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(54,69,79,0.06) 0%, rgba(54,69,79,0) 70%)",
-            width: "140%",
-            height: "140%",
-            left: "-20%",
-            top: "-20%",
-          }}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(240,76,11,0.16),transparent_48%)]"
+    />
+
+    <div className="relative flex w-full max-w-sm flex-col items-center text-center">
+      <div className="relative mb-8 grid h-20 w-20 place-items-center">
+        <span
+          aria-hidden="true"
+          className="logo-loader__orbit absolute inset-0 rounded-full border border-white/10 border-t-[#F04C0B]"
         />
+        <span
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full border border-[#F04C0B]/20"
+        />
+        <img
+          src="/favicon.svg"
+          alt=""
+          className="relative h-9 w-9 object-contain"
+        />
+      </div>
 
-        <div className="mb-2 lg:mb-2 relative">
-          <img
-            ref={svgRef}
-            src={revaLogo}
-            alt="Reva Logo"
-            className="w-[120px] md:w-[420px] lg:w-[420px] drop-shadow-xl"
-          />
-        </div>
+      <p className="font-display text-4xl tracking-[0.16em] sm:text-5xl">
+        LYRION
+      </p>
+      <p className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.42em] text-white/55">
+        Frame Art
+      </p>
+      <p className="mt-8 text-sm text-white/70">Preparing your experience</p>
 
-        {/* Progress line */}
-        <div className="h-[4px] w-40 md:w-56 bg-zinc-150 rounded-full overflow-hidden bg-zinc-100">
-          <div   
-            ref={progressRef}
-            className="h-full w-full bg-gold rounded-full origin-left"
-            style={{ transform: "scaleX(0)" }}
-          />
-        </div>
+      <div
+        aria-hidden="true"
+        className="mt-5 h-px w-48 overflow-hidden bg-white/10"
+      >
+        <div className="logo-loader__progress h-full bg-[#F04C0B]" />
       </div>
     </div>
-  );
-};
+
+    <p
+      aria-hidden="true"
+      className="absolute bottom-7 text-[0.6rem] uppercase tracking-[0.3em] text-white/30"
+    >
+      Stories with a cinematic soul
+    </p>
+  </div>
+);
 
 export default LogoLoader;

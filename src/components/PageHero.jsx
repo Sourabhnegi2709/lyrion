@@ -3,7 +3,14 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { FaChevronDown } from "react-icons/fa";
 
-const PageHero = ({ eyebrow, title, subtitle, image, theme = "image" }) => {
+const PageHero = ({
+  eyebrow,
+  title,
+  subtitle,
+  image,
+  fallbackImage,
+  theme = "image",
+}) => {
   const root = useRef(null);
   const usePeachTheme = theme === "peach";
 
@@ -41,7 +48,11 @@ const PageHero = ({ eyebrow, title, subtitle, image, theme = "image" }) => {
     >
       <div
         className="hero-bg absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${image})` }}
+        style={{
+          backgroundImage: fallbackImage
+            ? `url(${image}), url(${fallbackImage})`
+            : `url(${image})`,
+        }}
       />
       {usePeachTheme ? (
         <div className="absolute inset-0 bg-gradient-to-br from-[#fff2e8]/80 via-[#f6a985]/75 to-[#ed8867]/80" />

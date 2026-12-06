@@ -25,7 +25,8 @@ const LogoLoader = () => (
         <img
           src="/favicon.svg"
           alt=""
-          className="relative h-9 w-9 object-contain"
+          className="logo-loader__mark relative h-12 w-12 object-contain"
+          decoding="async"
         />
       </div>
 

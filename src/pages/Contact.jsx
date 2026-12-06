@@ -7,21 +7,41 @@ import {
   FaClock,
   FaInstagram,
   FaYoutube,
-  FaFacebookF,
   FaLinkedinIn,
 } from "react-icons/fa";
 
 import PageHero from "../components/PageHero";
-import ContactInfoCard from "../components/ContactInfoCard";
 import ContactForm from "../components/ContactForm";
 import Reveal from "../components/Reveal";
 import { contactInfo, heroImages } from "../components/siteData";
 
 const socials = [
-  { icon: FaInstagram, href: "#", label: "Instagram" },
-  { icon: FaYoutube, href: "#", label: "YouTube" },
-  { icon: FaFacebookF, href: "#", label: "Facebook" },
-  { icon: FaLinkedinIn, href: "#", label: "LinkedIn" },
+  { icon: FaInstagram, href: "https://www.instagram.com/prince_dop07", label: "Instagram" },
+  { icon: FaYoutube, href: "https://www.youtube.com/@Princecinematographr", label: "Youtube" },
+  { icon: FaLinkedinIn, href: "https://www.linkedin.com/in/prince-s-singh-a9b2212b2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", label: "LinkedIn" },
+];
+
+const contactDetails = [
+  {
+    icon: FaEnvelope,
+    title: "Email",
+    content: (
+      <a href={`mailto:${contactInfo.email}`} className="transition-colors hover:text-[#F04C0B]">
+        {contactInfo.email}
+      </a>
+    ),
+  },
+  {
+    icon: FaPhoneAlt,
+    title: "Phone",
+    content: (
+      <a href={`tel:${contactInfo.phone}`} className="transition-colors hover:text-[#F04C0B]">
+        {contactInfo.phone}
+      </a>
+    ),
+  },
+  { icon: FaMapMarkerAlt, title: "Studio", content: contactInfo.address },
+  { icon: FaClock, title: "Working Hours", content: contactInfo.hours },
 ];
 
 const faqs = [
@@ -55,8 +75,8 @@ const Contact = () => {
       <section className="px-6 py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-5">
           {/* left: info */}
-          <Reveal stagger={0.12} x={-40} y={0} className="space-y-5 lg:col-span-2">
-            <div className="mb-8">
+          <div className="space-y-4 rounded-3xl border border-[#F6A985]/60 bg-gradient-to-br from-[#FFF1E8] via-[#FFF9F6] to-white p-5 shadow-sm sm:p-6 lg:col-span-2">
+            <div>
               <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">
                 Get in touch
               </p>
@@ -69,36 +89,51 @@ const Contact = () => {
               </p>
             </div>
 
-            <ContactInfoCard icon={FaEnvelope} title="Email">
-              <a href={`mailto:${contactInfo.email}`} className="transition-colors hover:text-[#F04C0B]">
-                {contactInfo.email}
-              </a>
-            </ContactInfoCard>
-            <ContactInfoCard icon={FaPhoneAlt} title="Phone">
-              <a href={`tel:${contactInfo.phone}`} className="transition-colors hover:text-[#F04C0B]">
-                {contactInfo.phone}
-              </a>
-            </ContactInfoCard>
-            <ContactInfoCard icon={FaMapMarkerAlt} title="Studio">
-              {contactInfo.address}
-            </ContactInfoCard>
-            <ContactInfoCard icon={FaClock} title="Working Hours">
-              {contactInfo.hours}
-            </ContactInfoCard>
+            <div className="rounded-2xl bg-[#202124] p-4 text-white shadow-[0_16px_40px_rgba(32,33,36,0.14)]">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F6A985]">
+                    Stay connected
+                  </p>
+                  <p className="mt-1 text-xs text-white/70">Follow our latest stories.</p>
+                </div>
+                <div className="flex gap-2">
+                {socials.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit Lyrion on ${label}`}
+                    title={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:-translate-y-0.5 hover:border-[#F04C0B] hover:bg-[#F04C0B]"
+                  >
+                    <Icon aria-hidden="true" className="text-base" />
+                  </a>
+                ))}
+                </div>
+              </div>
+            </div>
 
-            <div className="flex gap-3 pt-4">
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-[#000]/20 text-[#36454F] transition hover:-translate-y-1 hover:border-[#F04C0B] hover:bg-[#F04C0B] hover:text-white"
+            <div className="grid grid-cols-2 gap-3">
+              {contactDetails.map(({ icon: Icon, title, content }) => (
+                <div
+                  key={title}
+                  className="min-w-0 rounded-2xl border border-[#F6A985]/40 bg-white/90 p-3 shadow-sm sm:p-4"
                 >
-                  <Icon />
-                </a>
+                  <div className="flex items-center gap-2 text-[#F04C0B]">
+                    <Icon aria-hidden="true" className="shrink-0" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+                      {title}
+                    </h3>
+                  </div>
+                  <div className="mt-2 break-words text-sm leading-snug text-[#202124]">
+                    {content}
+                  </div>
+                </div>
               ))}
             </div>
-          </Reveal>
+          </div>
 
           {/* right: form */}
           <Reveal x={40} y={0} className="lg:col-span-3">

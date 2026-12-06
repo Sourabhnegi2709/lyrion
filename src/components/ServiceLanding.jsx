@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { projects } from "./siteData";
 import fallbackImage from "../assets/portfolio-fallback.svg";
+import VideoShowcase from "./VideoShowcase";
 
 const handleImageError = (event) => {
   if (event.currentTarget.dataset.fallbackApplied) return;
@@ -107,31 +108,41 @@ export default function ServiceLanding({ page }) {
 
       <FrameSequence {...page.sequence} frames={frames} />
 
-      <section className="bg-[#fff8f4] px-6 py-16 sm:py-20 md:py-32">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow={page.capabilitiesEyebrow}
-            title={page.capabilitiesTitle}
-            subtitle={page.capabilitiesSubtitle}
-            variant="brand"
-          />
-          <Reveal stagger={0.12} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.capabilities.map(({ icon: Icon, title, text }, index) => (
-              <article
-                key={title}
-                className="group relative min-h-64 overflow-hidden rounded-2xl border border-[#F6A985]/40 bg-white p-7 transition duration-500 hover:-translate-y-2 hover:border-[#F04C0B]/50"
-              >
-                <span className="absolute right-5 top-3 text-5xl font-bold text-black/[0.04]">
-                  0{index + 1}
-                </span>
-                <Icon className="text-2xl text-[#F04C0B] transition group-hover:scale-110" />
-                <h3 className="mt-12 text-xl font-bold">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600">{text}</p>
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+      {page.showCapabilities !== false && (
+        <section className="bg-[#fff8f4] px-6 py-16 sm:py-20 md:py-32">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow={page.capabilitiesEyebrow}
+              title={page.capabilitiesTitle}
+              subtitle={page.capabilitiesSubtitle}
+              variant="brand"
+            />
+            <Reveal stagger={0.12} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {page.capabilities.map(({ icon: Icon, title, text }, index) => (
+                <article
+                  key={title}
+                  className="group relative min-h-64 overflow-hidden rounded-2xl border border-[#F6A985]/40 bg-white p-7 transition duration-500 hover:-translate-y-2 hover:border-[#F04C0B]/50"
+                >
+                  <span className="absolute right-5 top-3 text-5xl font-bold text-black/[0.04]">
+                    0{index + 1}
+                  </span>
+                  <Icon className="text-2xl text-[#F04C0B] transition group-hover:scale-110" />
+                  <h3 className="mt-12 text-xl font-bold">{title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600">{text}</p>
+                </article>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {page.showVideos ? (
+        <VideoShowcase
+          eyebrow="Cinematography reel"
+          title="Moving Images"
+          subtitle="A closer look at the films, campaigns and visual stories shaped through our lens."
+        />
+      ) : null}
 
       <section className="bg-white px-6 py-16 sm:py-20 md:py-32">
         <div className="mx-auto max-w-7xl">

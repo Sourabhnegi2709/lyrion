@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SplitType from "split-type";
-import statementImage from "../assets/big-slider3.webp";
+import statementImage from "../assets/new/9.png";
 import "./FocusStatement.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-import slide1 from "../assets/big-slider1.jpg";
-import slide2 from "../assets/big-slider2.jpg";
-import slide3 from "../assets/big-slider3.webp";
-import slide6 from "../assets/big-slider6.webp";
-import slide8 from "../assets/big-slider8.webp";
+import slide1 from "../assets/new/4.jpg";
+import slide2 from "../assets/new/6.jpg";
+import slide3 from "../assets/new/7.jpg";
+import slide6 from "../assets/new/3.jpg";
+import slide8 from "../assets/new/1.jpg";
 
 const slides = [
   { image: slide1, alt: "A featured creative project" },
@@ -79,7 +79,7 @@ export default function ImageSlider() {
               <div
                 key={`${slide.image}-${index}`}
                 aria-hidden={isDuplicate || undefined}
-                className="group relative aspect-[4/3] w-[82vw] max-w-[46rem] flex-shrink-0 overflow-hidden rounded-2xl bg-neutral-800 sm:w-[65vw] sm:rounded-3xl"
+                className="group relative aspect-[3/3] w-[35vw] max-w-[36rem] flex-shrink-0 overflow-hidden rounded-2xl bg-neutral-800 sm:w-[65vw] sm:rounded-3xl"
               >
                 <img
                   src={slide.image}

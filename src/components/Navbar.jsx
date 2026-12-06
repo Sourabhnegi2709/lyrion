@@ -21,6 +21,7 @@ const dropdownConfigs = {
         label: "Work",
         to: "#",
         items: [
+            { to: "/video", label: "Video Work" },
             { to: "/portfolio", label: "Portfolio" },
             { to: "/gallery", label: "Gallery" },
         ],

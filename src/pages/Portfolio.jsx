@@ -98,6 +98,7 @@ export default function Portfolio() {
 
         <div className="mx-auto mt-4 h-[48svh] min-h-[21rem] max-h-[42rem] w-full max-w-7xl sm:mt-0 sm:h-[62svh] sm:min-h-[30rem]">
           <Three
+            transparent
             camera={{ position: [0, 0, 5.5], fov: 50 }}
             projects={projects}
             onSelect={setSelectedProject}

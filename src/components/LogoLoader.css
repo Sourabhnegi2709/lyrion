@@ -1,15 +1,34 @@
 .logo-loader__orbit {
   animation: logo-loader-orbit 2.4s linear infinite;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.logo-loader__mark {
+  animation: logo-loader-mark 2.4s ease-in-out infinite;
+  will-change: opacity;
 }
 
 .logo-loader__progress {
   width: 38%;
   animation: logo-loader-progress 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
 }
 
 @keyframes logo-loader-orbit {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes logo-loader-mark {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
   }
 }
 
@@ -25,8 +44,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .logo-loader__orbit,
+  .logo-loader__mark,
   .logo-loader__progress {
     animation: none;
+  }
+
+  .logo-loader__mark {
+    opacity: 1;
   }
 
   .logo-loader__progress {

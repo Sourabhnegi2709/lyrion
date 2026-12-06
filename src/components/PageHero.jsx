@@ -42,11 +42,10 @@ const PageHero = ({
   return (
     <section
       ref={root}
-      className={`relative flex min-h-[70svh] items-center justify-center overflow-hidden bg-[#f6a985] ${
-        usePeachTheme ? "text-black" : "text-white"
-      } sm:min-h-[70vh]`}
+      className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden bg-[#0b0b0d] pt-28 pb-20 text-white sm:min-h-[70vh] sm:pt-36 sm:pb-16"
     >
       <div
+        aria-hidden="true"
         className="hero-bg absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: fallbackImage
@@ -54,48 +53,40 @@ const PageHero = ({
             : `url(${image})`,
         }}
       />
-      {usePeachTheme ? (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#fff2e8]/80 via-[#f6a985]/75 to-[#ed8867]/80" />
-      ) : (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(54,69,79,0.7)_100%)]" />
-        </>
-      )}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/60 to-black/85" />
+      <div
+        className={`absolute inset-0 ${
+          usePeachTheme
+            ? "bg-[radial-gradient(ellipse_at_50%_25%,rgba(240,76,11,0.2),transparent_58%)]"
+            : "bg-[radial-gradient(ellipse_at_50%_25%,rgba(240,76,11,0.16),transparent_58%)]"
+        }`}
+      />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-28 pb-20 text-center sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 text-center sm:px-10">
         <p
-          className={`hero-eyebrow mb-5 text-xs font-semibold uppercase tracking-[0.4em] ${
-            usePeachTheme ? "text-black/90" : "text-amber-400"
-          }`}
+          className="hero-eyebrow mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#F04C0B]"
         >
           {eyebrow}
         </p>
-        <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,10vw,3.75rem)] !tracking-[0.02em] font-extrabold leading-tight sm:text-6xl md:text-7xl lg:text-8xl">
-          {title.split(" ").map((word, i) => (
+        <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,9vw,6rem)] font-bold leading-[0.95] tracking-[-0.05em]">
+          {title.split(" ").map((word, i, words) => (
             <span key={i} className="mr-2 inline-block overflow-hidden align-bottom sm:mr-3 md:mr-5">
-              <span className="hero-word inline-block">{word}</span>
+              <span className={`hero-word inline-block ${i === words.length - 1 ? "text-[#F04C0B]" : ""}`}>{word}</span>
             </span>
           ))}
         </h1>
         <div
-          className={`hero-line mx-auto mt-8 h-[2px] w-24 ${
-            usePeachTheme ? "bg-black/90" : "bg-amber-400"
-          }`}
+          className="hero-line mx-auto mt-8 h-[2px] w-24 bg-[#F04C0B]"
         />
         <p
-          className={`hero-sub mx-auto mt-8 max-w-2xl text-sm sm:text-base md:text-lg ${
-            usePeachTheme ? "text-black/80" : "text-gray-300"
-          }`}
+          className="hero-sub mx-auto mt-6 max-w-2xl text-sm leading-6 text-white/75 sm:text-base"
         >
           {subtitle}
         </p>
       </div>
 
       <FaChevronDown
-        className={`hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 ${
-          usePeachTheme ? "text-black/70" : "text-amber-400"
-        }`}
+        className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 text-[#F04C0B]"
       />
     </section>
   );

@@ -1,6 +1,3 @@
-import { FaBullhorn, FaLightbulb, FaRegPlayCircle } from "react-icons/fa";
-import { FaClapperboard } from "react-icons/fa6";
-
 import ServiceLanding from "../components/ServiceLanding";
 import { heroImages } from "../components/siteData";
 
@@ -22,16 +19,7 @@ const page = {
     description:
       "Product films, social-first stories and campaign hero pieces—all crafted with the same care for the message and the people watching.",
   },
-  capabilitiesEyebrow: "Commercial craft",
-  capabilitiesTitle: "Made to move people",
-  capabilitiesSubtitle:
-    "Creative and production working as one, from the first brief to the final screen.",
-  capabilities: [
-    { icon: FaLightbulb, title: "Concept & treatment", text: "A distinctive creative direction grounded in your brand, audience and ambition." },
-    { icon: FaBullhorn, title: "Brand storytelling", text: "A clear, human story that makes the why behind your brand easy to feel." },
-    { icon: FaClapperboard, title: "Full production", text: "Casting, locations, crew and shoot logistics managed with care from end to end." },
-    { icon: FaRegPlayCircle, title: "Campaign deliverables", text: "Flexible edits and formats designed for the places your audience actually watches." },
-  ],
+  showCapabilities: false,
   projectIds: [2, 6],
   workEyebrow: "Brand stories",
   workTitle: "A little work, a lot of feeling",

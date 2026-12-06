@@ -6,43 +6,45 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+
 const testimonials = [
   {
     id: 1,
-    text: "The best place Reva Graphics, to have for website designing and my personal experience with them is really great. they are so cool clam and professional with there work & best in it. Just want say thanks to both Neel and Vikas for making a beautiful website for us.",
-    name: "Mr. Baliyogeshwar Prajapati",
-    role: "Bali Dance Studio",
-    img: "https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    text: "Working with the team was an incredible experience. From planning to final execution, every detail was handled perfectly. The event coverage, cinematic shots, and overall production quality exceeded our expectations.",
+    name: "Mr. Ankit Sharma",
+    role: "Corporate Event Client",
+    img: "https://randomuser.me/api/portraits/men/51.jpg",
   },
   {
     id: 2,
-    text: "Best website designing & development service provided by reva graphics to us. Reva Graphics is an excellent web design and development company...",
-    name: "Mr. Vineet Kumar",
-    role: "AVSR Kendra",
-    img: "https://images.pexels.com/photos/7991650/pexels-photo-7991650.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    text: "The production team truly understands creativity and storytelling. They captured every special moment beautifully and delivered outstanding visuals. Their professionalism and attention to detail made the entire experience seamless.",
+    name: "Ms. Priya Mehta",
+    role: "Wedding Client",
+    img: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
     id: 3,
-    text: "Designing & digital marketing work executed by your team for my company is excellent performance... thanks to your team... Best wishes to Reva Graphics",
-    name: "Yashpaal Soni",
-    role: "UDEF",
-    img: "https://images.pexels.com/photos/7991650/pexels-photo-7991650.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    text: "From concept development to the final production, the team delivered exceptional work. The camera work, lighting, editing, and creative direction were simply outstanding. Highly recommended for professional event production.",
+    name: "Mr. Rahul Verma",
+    role: "Brand & Event Manager",
+    img: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     id: 4,
-    text: "Got a dynamic website designed through them and quite Satisfied with the end product. Found Mr. Neel to be responsive and helpful in all stages.",
-    name: "Dhruv Bhadoriya",
-    role: "MGlobelink",
-    img: "https://images.pexels.com/photos/7991583/pexels-photo-7991583.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    text: "We were impressed by their ability to turn our vision into reality. The entire shoot was well-organized, creative, and professionally executed. The final photographs and videos perfectly captured the atmosphere of our event.",
+    name: "Mr. Dhruv Malhotra",
+    role: "Marketing Director",
+    img: "https://randomuser.me/api/portraits/men/68.jpg",
   },
   {
     id: 5,
-    text: "They built an e-commerce website for my business. They are very responsive and professional able to solve my problems.",
-    name: "Mr. Umesh Kumar",
-    role: "Heavenox",
-    img: "https://randomuser.me/api/portraits/men/51.jpg",
+    text: "A highly creative and dedicated production team. They brought fresh ideas, excellent equipment, and a professional approach to our project. The final video production was visually stunning and delivered beyond expectations.",
+    name: "Ms. Neha Kapoor",
+    role: "Creative Project Client",
+    img: "https://randomuser.me/api/portraits/women/68.jpg",
   },
 ];
+
 
 export default function Cards() {
   const [active, setActive] = useState(2); //
@@ -123,7 +125,7 @@ export default function Cards() {
                           “
                         </div>
 
-                        <p className="text-white/90 text-xs sm:text-sm lg:text-[15px] leading-relaxed">
+                        <p className="text-white/90 text-xs sm:text-sm lg:text-[19px] leading-relaxed">
                           {t.text}
                         </p>
                       </div>

@@ -25,6 +25,7 @@ const page = {
   capabilitiesTitle: "Every detail in focus",
   capabilitiesSubtitle:
     "A thoughtful camera and lighting approach, tailored to the story in front of us.",
+  showCapabilities: false,
   capabilities: [
     { icon: FaCamera, title: "Camera & lenses", text: "A camera package chosen for the texture, movement and scale of your film." },
     { icon: FaSun, title: "Lighting design", text: "Shaping natural and designed light to bring depth, mood and meaning to each scene." },
@@ -35,6 +36,7 @@ const page = {
   workEyebrow: "Selected frames",
   workTitle: "Stories through the lens",
   workSubtitle: "A few worlds we've had the pleasure of helping bring into focus.",
+  showVideos: true,
   processTitle: "From first look to final frame",
   processSubtitle: "A close creative partnership at every stage of the image-making process.",
   process: [

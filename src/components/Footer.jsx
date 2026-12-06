@@ -3,16 +3,14 @@ import gsap from "gsap";
 import { Link } from "react-router-dom";
 
 import {
-    FaFacebook,
-    FaLinkedin,
-    FaTwitter,
     FaInstagram,
     FaTimes,
     FaHeart,
     FaRegHeart,
+    FaYoutube,
+    FaLinkedinIn,
 } from "react-icons/fa";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaXTwitter } from "react-icons/fa6";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,23 +171,18 @@ export default function Footer() {
                             <div className="flex flex-col gap-3 text-lg">
                                 {[
                                     {
-                                        href: "#",
-                                        icon: <FaXTwitter size={22} />,
-                                        label: "Twitter",
-                                    },
-                                    {
-                                        href: "#",
+                                        href: "https://www.instagram.com/prince_dop07",
                                         icon: <FaInstagram size={22} />,
                                         label: "Instagram",
                                     },
                                     {
-                                        href: "#",
-                                        icon: <FaFacebook size={22} />,
-                                        label: "Facebook",
+                                        href: "https://www.youtube.com/@Princecinematographr",
+                                        icon: <FaYoutube size={22} />,
+                                        label: "YouTube",
                                     },
                                     {
-                                        href: "#",
-                                        icon: <FaLinkedin size={22} />,
+                                        href: "https://www.linkedin.com/in/prince-s-singh-a9b2212b2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+                                        icon: <FaLinkedinIn size={22} />,
                                         label: "LinkedIn",
                                     },
                                 ].map(({ href, icon, label }) => (

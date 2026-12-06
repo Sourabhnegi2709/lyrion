@@ -39,7 +39,7 @@ const Gallery = () => {
   }, [active]);
 
   return (
-    <main className="bg-black text-white">
+    <main className="bg-[#FCEFC3] text-white">
       <PageHero
         eyebrow="Gallery"
         title="Frames That Speak"
@@ -55,7 +55,7 @@ const Gallery = () => {
             title="A Collection of Moments"
             subtitle="Click any image to view it full screen."
           />
-          <FilterTabs items={galleryCategories} active={active} onChange={setActive} />
+          <FilterTabs items={galleryCategories} active={active} onChange={setActive} dark />
 
           <div
             ref={grid}

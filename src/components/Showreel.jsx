@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import showreelVideo from "../assets/video.mp4";
+import video1 from "../assets/video1.mp4";
+import video2 from "../assets/video2.mp4";
+import video3 from "../assets/video3.mp4";
+import video4 from "../assets/video4.mp4";
 import campaignImage from "../assets/big-slider1.jpg";
 import productImage from "../assets/big-slider2.jpg";
 import foodImage from "../assets/big-slider3.webp";
 import brandImage from "../assets/big-slider6.webp";
 
 const reels = [
-  { title: "Brand Films", category: "Storytelling", image: campaignImage },
-  { title: "Product Films", category: "Commercial", image: productImage },
-  { title: "Food Films", category: "Campaigns", image: foodImage },
-  { title: "Lifestyle ", category: "Production", image: brandImage },
+  { title: "Brand Films", category: "Storytelling", image: campaignImage, video: video1 },
+  { title: "Product Films", category: "Commercial", image: productImage, video: video2 },
+  { title: "Food Films", category: "Campaigns", image: foodImage, video: video3 },
+  { title: "Lifestyle ", category: "Production", image: brandImage, video: video4 },
 ];
 
 export default function Showreel() {
@@ -105,7 +108,7 @@ export default function Showreel() {
                 playsInline
                 preload="none"
                 poster={reel.image}
-                src={showreelVideo}
+                src={reel.video}
               />
               <div
                 aria-hidden="true"

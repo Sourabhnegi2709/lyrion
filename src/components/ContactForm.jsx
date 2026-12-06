@@ -15,7 +15,7 @@ const projectTypes = [
 const initial = { name: "", email: "", phone: "", type: projectTypes[0], message: "" };
 
 const inputClass =
-  "w-full rounded-xl border border-[#36454F]/20 bg-white px-5 py-4 text-black placeholder-gray-500 outline-none transition focus:border-[#F04C0B] focus:ring-4 focus:ring-[#F04C0B]/10";
+  "w-full rounded-xl border border-[#36454F]/25 bg-white px-5 py-4 text-black placeholder-gray-500 shadow-sm outline-none transition hover:border-[#F04C0B]/40 focus:border-[#F04C0B] focus:ring-4 focus:ring-[#F04C0B]/10";
 
 const ContactForm = () => {
   const [form, setForm] = useState(initial);
@@ -66,7 +66,7 @@ const ContactForm = () => {
     return (
       <div
         ref={successRef}
-        className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-[#F6A985]/50 bg-white p-10 text-center shadow-lg"
+        className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-3xl border-2 border-[#F04C0B]/20 bg-[#FFF9F6] p-10 text-center shadow-[0_24px_70px_rgba(240,76,11,0.14)] ring-1 ring-[#F6A985]/40"
       >
         <FaCheckCircle className="text-6xl text-[#F04C0B]" />
         <h3 className="mt-6 text-3xl font-bold text-[#202124]">Message Sent!</h3>
@@ -87,8 +87,18 @@ const ContactForm = () => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-[#F6A985]/40 bg-white p-8 shadow-xl md:p-10"
+      className="relative space-y-5 overflow-hidden rounded-3xl border-2 border-[#F04C0B]/40 bg-[#FFF9F6] p-8 shadow-[0_30px_90px_rgba(240,76,11,0.2)] ring-4 ring-[#F04C0B]/10 lg:h-full md:p-10"
     >
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-[#F04C0B]" aria-hidden="true" />
+      <div className="mb-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">
+          Project enquiry
+        </p>
+        <h3 className="mt-3 text-2xl font-bold text-[#202124] md:text-3xl">
+          Tell us what's on your mind
+        </h3>
+      </div>
+
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <input

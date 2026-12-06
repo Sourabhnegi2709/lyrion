@@ -2,17 +2,20 @@ import * as THREE from "three";
 import { useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import imageOne from "../assets/big-slider1.jpg";
-import imageTwo from "../assets/big-slider2.jpg";
-import imageThree from "../assets/big-slider3.webp";
+import imageOne from "../assets/new/1.jpg";
+import imageTwo from "../assets/new/2.jpg";
+import imageThree from "../assets/new/3.jpg";
+import imageFour from "../assets/new/4.jpg";
+import imageFive from "../assets/new/5.jpg";
+import imageSix from "../assets/new/6.jpg";
 
 const IMAGE_URL = [
     imageOne,
     imageTwo,
     imageThree,
-    imageOne,
-    imageTwo,
-    imageThree,
+    imageFour,
+    imageFive,
+    imageSix,
 ];
 
 const DEFAULT_CARDS = IMAGE_URL.map((image) => ({ image }));
@@ -32,7 +35,7 @@ const Card = ({
     radius,
     cardWidth,
     cardHeight,
-    canvas,
+    setCanvasCursor,
     onSelect,
 }) => {
     const angle = (index / totalCards) * Math.PI * 2;
@@ -48,10 +51,10 @@ const Card = ({
                 onSelect(project);
             } : undefined}
             onPointerOver={onSelect ? () => {
-                canvas.style.cursor = "pointer";
+                setCanvasCursor("pointer");
             } : undefined}
             onPointerOut={onSelect ? () => {
-                canvas.style.cursor = "";
+                setCanvasCursor("");
             } : undefined}
         >
             <planeGeometry args={[cardWidth, cardHeight]} />
@@ -68,6 +71,9 @@ const Experience = ({ projects, onSelect }) => {
     const targetRotationYRef = useRef(0);
     const dragStartRef = useRef(null);
     const { gl, size } = useThree();
+    const setCanvasCursor = (cursor) => {
+        gl.domElement.style.setProperty("cursor", cursor);
+    };
     const isMobile = size.width < 640;
     const radius = isMobile ? 1.5 : RADIUS;
     const cardWidth = onSelect
@@ -172,7 +178,7 @@ const Experience = ({ projects, onSelect }) => {
                     radius={radius}
                     cardWidth={cardWidth}
                     cardHeight={cardHeight}
-                    canvas={gl.domElement}
+                    setCanvasCursor={setCanvasCursor}
                     onSelect={onSelect}
                 />
             ))}

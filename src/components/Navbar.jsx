@@ -94,9 +94,12 @@ export default function Navbar() {
 
     /* ================= LOCK BODY SCROLL ================= */
     useEffect(() => {
-        document.body.style.overflow = mobileOpen ? "hidden" : "auto";
+        if (!mobileOpen) return;
+
+        const previousOverflowY = document.body.style.overflowY;
+        document.body.style.overflowY = "hidden";
         return () => {
-            document.body.style.overflow = "auto";
+            document.body.style.overflowY = previousOverflowY;
         };
     }, [mobileOpen]);
 

@@ -70,18 +70,19 @@ const Experience = ({ projects, onSelect }) => {
     const groupRef = useRef(null);
     const targetRotationYRef = useRef(0);
     const dragStartRef = useRef(null);
-    const { gl, size } = useThree();
+    const { gl, size, camera } = useThree();
     const setCanvasCursor = (cursor) => {
         gl.domElement.style.setProperty("cursor", cursor);
     };
     const isMobile = size.width < 640;
     const radius = isMobile ? 1.5 : RADIUS;
     const cardWidth = onSelect
-        ? (isMobile ? 1.55 : 2)
-        : (isMobile ? 1.2 : CARD_W);
+        ? (isMobile ? 1.7 : 2)
+        : (isMobile ? 1.4 : CARD_W);
     const cardHeight = onSelect
-        ? (isMobile ? 1.16 : 1.5)
-        : (isMobile ? 1.5 : CARD_H);
+        ? (isMobile ? 1.3 : 1.5)
+        : (isMobile ? 1.75 : CARD_H);
+    const initialCameraZ = useRef(camera.position.z);
 
     useMemo(() => {
         textures.forEach((tex) => {
@@ -144,7 +145,14 @@ const Experience = ({ projects, onSelect }) => {
         };
     }, [gl]);
 
-    useFrame(({ pointer }, delta) => {
+    useFrame(({ pointer, camera: activeCamera }, delta) => {
+        const targetCameraZ = isMobile
+            ? initialCameraZ.current * 0.8
+            : initialCameraZ.current;
+        if (activeCamera.position.z !== targetCameraZ) {
+            activeCamera.position.z = targetCameraZ;
+        }
+
         const group = groupRef.current;
         if (!group) return;
 

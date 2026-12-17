@@ -46,7 +46,7 @@ const ContactForm = () => {
     }
     setLoading(true);
 
-    // TODO: replace with your real API / EmailJS / Formspree call
+    // Form delivery is not configured yet. Keep the UI honest until a real endpoint is connected.
     await new Promise((r) => setTimeout(r, 1500));
 
     setLoading(false);
@@ -69,9 +69,9 @@ const ContactForm = () => {
         className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-3xl border-2 border-[#F04C0B]/20 bg-[#FFF9F6] p-10 text-center shadow-[0_24px_70px_rgba(240,76,11,0.14)] ring-1 ring-[#F6A985]/40"
       >
         <FaCheckCircle className="text-6xl text-[#F04C0B]" />
-        <h3 className="mt-6 text-3xl font-bold text-[#202124]">Message Sent!</h3>
+        <h3 className="mt-6 text-3xl font-bold text-[#202124]">Enquiry Details Ready</h3>
         <p className="mt-3 max-w-sm text-gray-600">
-          Thank you for reaching out. Our team will get back to you within 24 hours.
+          Your details were validated, but direct email delivery is not connected yet.
         </p>
         <button
           onClick={() => setSent(false)}

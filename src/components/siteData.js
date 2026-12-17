@@ -156,8 +156,7 @@ export const galleryCategories = ["All", "Stills", "Photography", "Behind the Sc
 
 export const contactInfo = {
   email: "hello@lyrionframeart.com",
-  phone: "+91 98765 43210",
-  address: "Lyrion Studio, Film City Road, New Delhi, India",
+  coverage: "India and international destinations",
   hours: "Mon - Sat, 10:00 AM - 7:00 PM",
 };
 

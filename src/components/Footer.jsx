@@ -331,7 +331,7 @@ export default function Footer() {
                         </Link>{" "}
                         All rights reserved
                     </p>
-                    <p className="flex items-center gap-2">
+                    {/* <p className="flex items-center gap-2">
                         Made with{" "}
                         <span className="text-red-600">
                             <FaHeart />
@@ -340,7 +340,7 @@ export default function Footer() {
                         <span className="text-gold font-medium">
                             Sourabh
                         </span>
-                    </p>
+                    </p> */}
                 </div>
             </div>
 

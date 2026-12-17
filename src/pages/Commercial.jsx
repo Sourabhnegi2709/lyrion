@@ -23,18 +23,37 @@ const page = {
   projectIds: [2, 6],
   workEyebrow: "Brand stories",
   workTitle: "A little work, a lot of feeling",
-  workSubtitle: "Commercial projects made to give an idea a life beyond the brief.",
+  workSubtitle:
+    "Commercial projects made to give an idea a life beyond the brief.",
   processTitle: "From brief to buzz",
-  processSubtitle: "A focused, collaborative journey that protects the big idea while taking care of every detail.",
+  processSubtitle:
+    "A focused, collaborative journey that protects the big idea while taking care of every detail.",
   process: [
-    { title: "Get to the heart", text: "We get close to your brand, audience and goals, then find the story worth telling." },
-    { title: "Make it real", text: "We develop the concept, build the right team and produce a polished, purposeful shoot." },
-    { title: "Put it to work", text: "We edit, finish and adapt your film for each platform and audience." },
+    {
+      title: "Get to the heart",
+      text: "We get close to your brand, audience and goals, then find the story worth telling.",
+    },
+    {
+      title: "Make it real",
+      text: "We develop the concept, build the right team and produce a polished, purposeful shoot.",
+    },
+    {
+      title: "Put it to work",
+      text: "We edit, finish and adapt your film for each platform and audience.",
+    },
   ],
   ctaTitle: "Have a good story for your brand?",
   ctaText: "Let's turn it into a film people choose to watch—and remember.",
 };
 
 export default function Commercial() {
-  return <ServiceLanding page={page} />;
+  return (
+    <>
+      <Seo
+        title="Commercial Production | Lyrion Frame Art"
+        description="End-to-end commercial production built to earn attention, spark feeling, and stay remembered."
+      />
+      <ServiceLanding page={page} />
+    </>
+  );
 }

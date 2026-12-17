@@ -50,10 +50,11 @@ export default function FocusStatement() {
     <section
       ref={sectionRef}
       aria-labelledby="focus-statement-heading"
-      className="overflow-hidden bg-[#fbf0e9] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28"
+      className="overflow-hidden bg-[#fbf0e9] px-5 py-20 sm:px-6 sm:py-24 lg:px-16 lg:py-28"
     >
       <div className="focus-statement__layout mx-auto max-w-7xl">
         <div>
+          <span className="text-black font-bold flex items-center mb-4 lg:mb-2 text-2xl">About Us</span>
           <h2
             ref={headingRef}
             id="focus-statement-heading"
@@ -64,8 +65,9 @@ export default function FocusStatement() {
               needs focus.
             </span>{" "}
             That’s why we keep our team tight and our involvement high, so every
-            project gets our full attention. We build brands from scratch or
-            make them better.
+            project gets our full attention. No layers, no handoffs—just direct
+            collaboration. We build brands from scratch or make them better,
+            turning clear ideas into work that actually lasts.
           </h2>
         </div>
 

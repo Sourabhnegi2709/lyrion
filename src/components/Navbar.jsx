@@ -4,8 +4,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaAngleDown } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
-import { FaFacebook, FaLinkedin, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import logo from "../assets/logo.webp";
 
 const dropdownConfigs = {
     services: {
@@ -32,6 +32,24 @@ const navLinkClass = ({ isActive }) =>
     `nav-animate-item rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${isActive ? "text-gold" : "text-charcoal hover:text-gold"
     }`;
 
+/* ================= MOBILE MENU DATA ================= */
+const mobileLinks = [
+    { label: "Home", to: "/" },
+    { label: "About", to: "/about" },
+    ...Object.entries(dropdownConfigs).map(([key, config]) => ({ key, ...config })),
+];
+
+const socialLinks = [
+    { label: "Instagram", href: "https://www.instagram.com/prince_dop07", Icon: FaInstagram },
+    { label: "YouTube", href: "https://www.youtube.com/@Princecinematographr", Icon: FaYoutube },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/prince-s-singh-a9b2212b2", Icon: FaLinkedin },
+];
+
+const mobileRowClass = (highlight) =>
+    `flex w-full items-center gap-3 py-4 text-left text-2xl font-bold tracking-tight transition-colors ${
+        highlight ? "text-[#FF7A45]" : "text-white"
+    }`;
+
 export default function Navbar() {
     /* ================= STATE ================= */
     const [desktopDropdown, setDesktopDropdown] = useState(null);
@@ -41,11 +59,9 @@ export default function Navbar() {
     const scope = useRef(null);
     const mobileMenuRef = useRef(null);
     const mobileBackdropRef = useRef(null);
-
-    const dropdownPanelRefs = useRef({});
+    const menuTimeline = useRef(null);
 
     const location = useLocation();
-    const isHome = location.pathname === "/";
 
     /* ================= ENTRANCE ANIMATION ================= */
     useGSAP(
@@ -77,21 +93,6 @@ export default function Navbar() {
         setMobileDropdown((prev) => (prev === name ? null : name));
     };
 
-    // Animate only the items inside the panel that just opened —
-    // scoped per-panel, so nothing else gets re-triggered.
-    useEffect(() => {
-        if (!mobileDropdown) return;
-        const panel = dropdownPanelRefs.current[mobileDropdown];
-        if (!panel) return;
-
-        const items = panel.querySelectorAll(".nav-animate-item");
-        gsap.fromTo(
-            items,
-            { opacity: 0, x: 24 },
-            { opacity: 1, x: 0, duration: 0.35, stagger: 0.06, ease: "power2.out" },
-        );
-    }, [mobileDropdown]);
-
     /* ================= LOCK BODY SCROLL ================= */
     useEffect(() => {
         if (!mobileOpen) return;
@@ -103,47 +104,61 @@ export default function Navbar() {
         };
     }, [mobileOpen]);
 
-    /* ================= MOBILE MENU SLIDE / FADE ================= */
-    useEffect(() => {
-        if (!mobileBackdropRef.current || !mobileMenuRef.current) return;
-        gsap.set(mobileBackdropRef.current, { autoAlpha: 0 });
-        gsap.set(mobileMenuRef.current, { x: "100%" });
-    }, []);
+    /* ================= MOBILE MENU REVEAL ================= */
+    // One timeline: play() opens, reverse() closes.
+    useGSAP(() => {
+        const panel = mobileMenuRef.current;
+        const origin = "at calc(100% - 41px) 48px"; // centre of the hamburger
 
-    useEffect(() => {
-        if (!mobileBackdropRef.current || !mobileMenuRef.current) return;
-
-        gsap.to(mobileBackdropRef.current, {
-            autoAlpha: mobileOpen ? 1 : 0,
-            duration: 0.25,
-            ease: "power2.out",
-            overwrite: "auto",
-        });
-
-        gsap.to(mobileMenuRef.current, {
-            x: mobileOpen ? 0 : "100%",
-            duration: 0.45,
-            ease: "power3.out",
-            overwrite: "auto",
-        });
-
-        if (mobileOpen) {
-            const items = mobileMenuRef.current.querySelectorAll(
-                ".nav-animate-item",
-            );
-            gsap.fromTo(
-                items,
-                { opacity: 0, x: 24 },
+        menuTimeline.current = gsap
+            .timeline({ paused: true })
+            .fromTo(
+                mobileBackdropRef.current,
+                { autoAlpha: 0 },
+                { autoAlpha: 1, duration: 0.3, ease: "none" },
+                0,
+            )
+            .fromTo(
+                panel,
+                { visibility: "hidden", clipPath: `circle(0px ${origin})` },
                 {
-                    opacity: 1,
-                    x: 0,
-                    duration: 0.35,
-                    stagger: 0.06,
-                    delay: 0.12,
-                    ease: "power2.out",
+                    visibility: "visible",
+                    clipPath: `circle(150% ${origin})`,
+                    duration: 0.65,
+                    ease: "power3.inOut",
                 },
+                0,
+            )
+            .fromTo(
+                panel.querySelectorAll(".menu-item"),
+                { autoAlpha: 0, y: 28 },
+                { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power3.out" },
+                0.25,
             );
-        }
+    });
+
+    useEffect(() => {
+        const timeline = menuTimeline.current;
+        if (!timeline) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (mobileOpen) timeline.timeScale(reduced ? 20 : 1).play();
+        else timeline.timeScale(reduced ? 20 : 1.5).reverse();
+    }, [mobileOpen]);
+
+    // Close on Escape, or when the screen grows to desktop size.
+    useEffect(() => {
+        if (!mobileOpen) return;
+        const desktop = window.matchMedia("(min-width: 1024px)");
+        const onKey = (event) => event.key === "Escape" && setMobileOpen(false);
+        const onResize = () => desktop.matches && setMobileOpen(false);
+
+        window.addEventListener("keydown", onKey);
+        desktop.addEventListener("change", onResize);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            desktop.removeEventListener("change", onResize);
+        };
     }, [mobileOpen]);
 
     const closeMobile = () => setMobileOpen(false);
@@ -160,20 +175,14 @@ export default function Navbar() {
                     {/* BRAND */}
                     <Link
                         to="/"
-                        className="nav-animate-item flex items-center gap-2  text-[#F04C0B] drop-shadow-[0_1px_4px_rgba(54,69,79,0.7)] "
+                        aria-label="Lyrion Frame Arts home"
+                        className="nav-animate-item flex h-16 items-center drop-shadow-[0_2px_5px_rgba(54,69,79,0.55)]"
                     >
-                        <span className="text-xl font-black tracking-[-0.06em] sm:text-2xl">
-                            LYRION
-                        </span>
-                        <span
-                            className={`mt-1 border-l pl-2 text-[9px] font-bold leading-tight tracking-[0.18em] ${
-                                isHome ? "border-white/50" : "border-charcoal/30"
-                            }`}
-                        >
-                            FRAME
-                            <br />
-                            ART
-                        </span>
+                        <img
+                            src={logo}
+                            alt="Lyrion Frame Arts"
+                            className="h-12 w-auto max-w-[118px] object-contain sm:h-14 sm:max-w-[132px]"
+                        />
                     </Link>
 
                     {/* ================= DESKTOP ================= */}
@@ -276,123 +285,140 @@ export default function Navbar() {
 
             {/* ================= BACKDROP ================= */}
             <button
+                type="button"
                 ref={mobileBackdropRef}
                 onClick={closeMobile}
                 aria-label="Close menu"
-                className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-40 transition ${mobileOpen ? "opacity-100 visible" : "opacity-0 invisible"
-                    }`}
+                tabIndex={-1}
+                className="invisible fixed inset-0 z-[99998] bg-black/60 backdrop-blur-sm lg:hidden"
             />
 
             {/* ================= MOBILE SIDEBAR ================= */}
             <aside
                 ref={mobileMenuRef}
-                className={`fixed hamburger right-0 top-0 h-full w-[85%] max-w-sm z-[99999] bg-white text-[#F04C0B] shadow-2xl transition-transform duration-500 flex flex-col ${mobileOpen ? "translate-x-0" : "translate-x-full"
-                    }`}
+                aria-label="Mobile menu"
+                className="hamburger invisible fixed right-0 top-0 z-[99999] flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0f1014] text-white shadow-2xl sm:max-w-sm lg:hidden"
             >
-                <div className="flex justify-between items-center p-6 border-b">
+                {/* soft orange glows */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(240,76,11,0.35),transparent_45%),radial-gradient(circle_at_0%_100%,rgba(240,76,11,0.18),transparent_45%)]" />
+
+                <div className="relative flex h-24 shrink-0 items-center justify-between pl-6 pr-4 pt-4">
                     <Link
                         to="/"
-                        className="text-[#F04C0B] text-base font-black tracking-wide"
+                        aria-label="Lyrion Frame Arts home"
+                        className="flex h-16 items-center"
                         onClick={closeMobile}
                     >
-                        LYRION FRAME ART
+                        <img
+                            src={logo}
+                            alt="Lyrion Frame Arts"
+                            className="h-14 w-auto max-w-[112px] object-contain"
+                        />
                     </Link>
-                    <HiX
-                        className="text-3xl cursor-pointer text-[#F04C0B]"
+                    <button
+                        type="button"
                         onClick={closeMobile}
                         aria-label="Close menu"
-                    />
+                        className="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-[#F04C0B] text-2xl text-white shadow-lg shadow-[#F04C0B]/40 transition active:scale-90"
+                    >
+                        <HiX />
+                    </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-6 space-y-2">
-                    <Link to="/" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
-                        Home
-                    </Link>
+                <nav className="relative flex-1 overflow-y-auto overscroll-contain px-6 py-2">
+                    {mobileLinks.map((link, index) => {
+                        const number = String(index + 1).padStart(2, "0");
 
-                    <Link to="/about" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
-                        About
-                    </Link>
-
-                    {/* Mobile dropdowns */}
-                    {Object.entries(dropdownConfigs).map(([key, config]) => (
-                        <div key={key} className="border-b">
-                            <button
-                                type="button"
-                                onClick={() => toggleMobile(key)}
-                                aria-expanded={mobileDropdown === key}
-                                className="nav-animate-item flex w-full items-center justify-between py-3 text-left"
-                            >
-                                    {config.label}
-                                <FaAngleDown
-                                    className={`transition ${mobileDropdown === key ? "rotate-180" : ""}`}
-                                />
-                            </button>
-
-                            <div
-                                ref={(el) => {
-                                    dropdownPanelRefs.current[key] = el;
-                                }}
-                                className={`overflow-y-auto transition-all duration-300 ${mobileDropdown === key ? "max-h-80 pb-2" : "max-h-0"
-                                    }`}
-                            >
-                                {config.items.map((item) => (
-                                    <Link
-                                        key={item.to}
-                                        to={item.to}
-                                        className="nav-animate-item block pl-4 py-2 text-[#F04C0B]"
+                        if (!link.items) {
+                            return (
+                                <div key={link.label} className="menu-item border-b border-white/10">
+                                    <NavLink
+                                        to={link.to}
+                                        end
                                         onClick={closeMobile}
+                                        className={({ isActive }) => mobileRowClass(isActive)}
                                     >
-                                        {item.label}
-                                    </Link>
-                                ))}
+                                        <span className="w-6 text-[11px] font-bold text-[#F04C0B]">{number}</span>
+                                        {link.label}
+                                    </NavLink>
+                                </div>
+                            );
+                        }
+
+                        const open = mobileDropdown === link.key;
+                        const groupActive = link.items.some((item) => location.pathname === item.to);
+
+                        return (
+                            <div key={link.key} className="menu-item border-b border-white/10">
+                                <button
+                                    type="button"
+                                    onClick={() => toggleMobile(link.key)}
+                                    aria-expanded={open}
+                                    className={mobileRowClass(open || groupActive)}
+                                >
+                                    <span className="w-6 text-[11px] font-bold text-[#F04C0B]">{number}</span>
+                                    {link.label}
+                                    <span
+                                        className={`ml-auto flex h-8 w-8 items-center justify-center rounded-full text-sm transition duration-300 ${
+                                            open ? "rotate-180 bg-[#F04C0B] text-white" : "bg-white/10 text-white"
+                                        }`}
+                                    >
+                                        <FaAngleDown />
+                                    </span>
+                                </button>
+
+                                <div
+                                    className={`grid transition-all duration-300 ease-out ${
+                                        open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+                                    }`}
+                                >
+                                    <div className="overflow-hidden">
+                                        <div className="mb-4 ml-2.5 border-l border-[#F04C0B]/50 pl-4">
+                                            {link.items.map((item) => (
+                                                <NavLink
+                                                    key={item.to}
+                                                    to={item.to}
+                                                    onClick={closeMobile}
+                                                    className={({ isActive }) =>
+                                                        `block rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors ${
+                                                            isActive
+                                                                ? "bg-[#F04C0B]/15 text-[#FF7A45]"
+                                                                : "text-white/70 active:bg-white/10 active:text-white"
+                                                        }`
+                                                    }
+                                                >
+                                                    {item.label}
+                                                </NavLink>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
+                </nav>
 
-                    <Link to="/contact" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
-                        Contact
+                <div className="relative shrink-0 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+                    <Link
+                        to="/contact"
+                        onClick={closeMobile}
+                        className="menu-item flex w-full items-center justify-center rounded-full bg-[#F04C0B] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#F04C0B]/30 transition active:scale-95"
+                    >
+                        Contact Us
                     </Link>
-
-                </div>
-
-                <div className="border-t p-6 mt-auto">
-                    <div className="flex justify-center items-center gap-6 text-2xl">
-                        <a
-                            href="https://x.com/Revagraphics"
-                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Twitter"
-                        >
-                            <FaXTwitter />
-                        </a>
-                        <a
-                            href="https://www.instagram.com/werevagraphics/"
-                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Instagram"
-                        >
-                            <FaInstagram />
-                        </a>
-                        <a
-                            href="https://www.facebook.com/werevagraphics"
-                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Facebook"
-                        >
-                            <FaFacebook />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/company/werevagraphics"
-                            className="text-[#F04C0B] transition-all duration-300 hover:scale-110"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="LinkedIn"
-                        >
-                            <FaLinkedin />
-                        </a>
+                    <div className="menu-item mt-5 flex justify-center gap-4">
+                        {socialLinks.map(({ href, label, Icon }) => (
+                            <a
+                                key={label}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-lg text-white transition hover:border-[#F04C0B] hover:bg-[#F04C0B] active:scale-90"
+                            >
+                                <Icon />
+                            </a>
+                        ))}
                     </div>
                 </div>
             </aside>

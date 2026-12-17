@@ -17,7 +17,15 @@ import TeamCard from "../components/TeamCard";
 import Reveal from "../components/Reveal";
 import CTASection from "../components/CTASection";
 import Mission from "../components/Mission";
-import { stats, values, timeline, team, services, heroImages } from "../components/siteData";
+import {
+  stats,
+  values,
+  timeline,
+  team,
+  services,
+  heroImages,
+} from "../components/siteData";
+import Seo from "../components/Seo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,12 +70,11 @@ const About = () => {
       gsap.utils.toArray(".timeline-item").forEach((el, i) => {
         gsap.from(el, {
           opacity: 0,
-          x:
-            window.matchMedia("(min-width: 768px)").matches
-              ? i % 2 === 0
-                ? -60
-                : 60
-              : 0,
+          x: window.matchMedia("(min-width: 768px)").matches
+            ? i % 2 === 0
+              ? -60
+              : 60
+            : 0,
           duration: 1,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 85%", once: true },
@@ -86,106 +93,115 @@ const About = () => {
   }, []);
 
   return (
-    <main ref={root} className=" text-black ">
-      <PageHero
-        eyebrow="About Us"
-        title="We Frame Your Vision"
-        subtitle="Lyrion Frame Art is a cinematography studio and production house crafting films, commercials and visual stories with a cinematic soul."
-        image={heroImages.about}
-        theme="peach"
+    <>
+      <Seo
+        title="About Us | Lyrion Frame Art"
+        description="Explore brand films, commercials, and visual campaigns crafted by Lyrion Frame Art."
       />
 
-      {/* STORY */}
-      <section className="story-section bg-[#fff] overflow-hidden px-6 py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-          <Reveal x={-60} y={0} className="relative">
-            <div className="overflow-hidden rounded-3xl">
-              <img
-                src={heroImages.story}
-                alt="Lyrion on set"
-                className="story-img h-[520px] w-full scale-125 object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-4 rounded-2xl bg-[#F04C0B] p-6 text-black shadow-2xl md:-right-8">
-              <p className="text-4xl font-extrabold">8+</p>
-              <p className="text-sm font-semibold uppercase tracking-wider">
-                Years of Cinema
-              </p>
-            </div>
-          </Reveal>
+      <main ref={root} className=" text-black ">
+        <PageHero
+          eyebrow="About Us"
+          title="We Frame Your Vision"
+          subtitle="Lyrion Frame Art is a cinematography studio and production house crafting films, commercials and visual stories with a cinematic soul."
+          image={heroImages.about}
+          theme="peach"
+        />
 
-          <Reveal x={60} y={0}>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-400">
-              Our Story
-            </p>
-            <h2 className="mt-4 text-3xl font-bold md:text-5xl">
-              Where every frame becomes a feeling
-            </h2>
-            <p className="mt-6 leading-relaxed ">
-              We started with a simple belief: a great image can change how someone
-              feels. Today, Lyrion Frame Art is a full-service production house where
-              directors, cinematographers, editors and colorists work side by side
-              to bring stories to life.
-            </p>
-            <p className="mt-4 leading-relaxed ">
-              Whether it is a 30-second commercial or a feature-length documentary,
-              we bring the same obsession with light, composition and emotion.
-            </p>
-            <div className="mt-8 flex items-start gap-4 border-l-2 border-amber-400 pl-5">
-              <FaQuoteLeft className="mt-1 shrink-0 text-amber-400" />
-              <p className=" text-black">
-                We don't just record moments. We design how the world remembers them.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="px-6 pb-28 bg-[#fff]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 lg:grid-cols-4">
-          {stats.map((s) => (
-            <StatCounter key={s.label} {...s} />
-          ))}
-        </div>
-      </section>
-
-      {/* Mission Section */}
-      <Mission />
-
-      
-
-      {/* TIMELINE */}
-      <section className="px-6 py-28 bg-[#FCEFC3]">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeading eyebrow="Our Journey" title="From One Camera to a Studio" />
-          <div className="timeline-wrap relative">
-            <div className="timeline-line absolute left-4 top-0 h-full w-[3px] bg-[#F04C0B] md:left-1/2 md:-translate-x-1/2" />
-            {timeline.map((t, i) => (
-              <div
-                key={t.year}
-                className={`timeline-item relative mb-14 pl-14 md:w-1/2 md:pl-0 ${
-                  i % 2 === 0
-                    ? "md:pr-14 md:text-right"
-                    : "md:ml-auto md:pl-14"
-                }`}
-              >
-                <span
-                  className={`absolute top-2 left-[9px] h-4 w-4 rounded-full border-4 border-black bg-amber-400 md:left-auto ${
-                    i % 2 === 0 ? "md:-right-2" : "md:-left-2"
-                  }`}
+        {/* STORY */}
+        <section className="story-section bg-[#fff] overflow-hidden px-6 py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+            <Reveal x={-60} y={0} className="relative">
+              <div className="overflow-hidden rounded-3xl">
+                <img
+                  src={heroImages.story}
+                  alt="Lyrion on set"
+                  className="story-img h-[520px] w-full scale-125 object-cover"
                 />
-                <p className="text-3xl font-extrabold text-black">{t.year}</p>
-                <h3 className="mt-1 text-xl font-bold">{t.title}</h3>
-                <p className="mt-2 text-black">{t.text}</p>
               </div>
+              <div className="absolute -bottom-6 -right-4 rounded-2xl bg-[#F04C0B] p-6 text-black shadow-2xl md:-right-8">
+                <p className="text-4xl font-extrabold">8+</p>
+                <p className="text-sm font-semibold uppercase tracking-wider">
+                  Years of Cinema
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal x={60} y={0}>
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-400">
+                Our Story
+              </p>
+              <h2 className="mt-4 text-3xl font-bold md:text-5xl">
+                Where every frame becomes a feeling
+              </h2>
+              <p className="mt-6 leading-relaxed ">
+                We started with a simple belief: a great image can change how
+                someone feels. Today, Lyrion Frame Art is a full-service
+                production house where directors, cinematographers, editors and
+                colorists work side by side to bring stories to life.
+              </p>
+              <p className="mt-4 leading-relaxed ">
+                Whether it is a 30-second commercial or a feature-length
+                documentary, we bring the same obsession with light, composition
+                and emotion.
+              </p>
+              <div className="mt-8 flex items-start gap-4 border-l-2 border-amber-400 pl-5">
+                <FaQuoteLeft className="mt-1 shrink-0 text-amber-400" />
+                <p className=" text-black">
+                  We don't just record moments. We design how the world
+                  remembers them.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* STATS */}
+        <section className="px-6 pb-28 bg-[#fff]">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 lg:grid-cols-4">
+            {stats.map((s) => (
+              <StatCounter key={s.label} {...s} />
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SERVICES MARQUEE */}
-      {/* <section className="overflow-hidden border-y border-white/10 bg-neutral-950 py-8">
+        {/* Mission Section */}
+        <Mission />
+
+        {/* TIMELINE */}
+        <section className="px-6 py-28 bg-[#FCEFC3]">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading
+              eyebrow="Our Journey"
+              title="From One Camera to a Studio"
+            />
+            <div className="timeline-wrap relative">
+              <div className="timeline-line absolute left-4 top-0 h-full w-[3px] bg-[#F04C0B] md:left-1/2 md:-translate-x-1/2" />
+              {timeline.map((t, i) => (
+                <div
+                  key={t.year}
+                  className={`timeline-item relative mb-14 pl-14 md:w-1/2 md:pl-0 ${
+                    i % 2 === 0
+                      ? "md:pr-14 md:text-right"
+                      : "md:ml-auto md:pl-14"
+                  }`}
+                >
+                  <span
+                    className={`absolute top-2 left-[9px] h-4 w-4 rounded-full border-4 border-black bg-amber-400 md:left-auto ${
+                      i % 2 === 0 ? "md:-right-2" : "md:-left-2"
+                    }`}
+                  />
+                  <p className="text-3xl font-extrabold text-black">{t.year}</p>
+                  <h3 className="mt-1 text-xl font-bold">{t.title}</h3>
+                  <p className="mt-2 text-black">{t.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES MARQUEE */}
+        {/* <section className="overflow-hidden border-y border-white/10 bg-neutral-950 py-8">
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {[...services, ...services].map((s, i) => (
             <span
@@ -200,31 +216,32 @@ const About = () => {
         </div>
       </section> */}
 
-      {/* TEAM */}
-      <section className="bg-[#fff] px-4 py-16 sm:px-6 sm:py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="The Crew"
-            title="Meet the Creative Minds"
-            // subtitle="A passionate team of storytellers behind every frame."
-          />
-          <Reveal
-            stagger={0.15}
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
-          >
-            {team.map((m) => (
-              <TeamCard
-                key={m.name}
-                {...m}
-                className="w-[76vw] max-w-[18rem] flex-none snap-start sm:w-auto sm:max-w-none"
-              />
-            ))}
-          </Reveal>
-        </div>
-      </section>
+        {/* TEAM */}
+        <section className="bg-[#fff] px-4 py-16 sm:px-6 sm:py-20 lg:py-28">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="The Crew"
+              title="Meet the Creative Minds"
+              // subtitle="A passionate team of storytellers behind every frame."
+            />
+            <Reveal
+              stagger={0.15}
+              className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+            >
+              {team.map((m) => (
+                <TeamCard
+                  key={m.name}
+                  {...m}
+                  className="w-[76vw] max-w-[18rem] flex-none snap-start sm:w-auto sm:max-w-none"
+                />
+              ))}
+            </Reveal>
+          </div>
+        </section>
 
-      <CTASection />
-    </main>
+        <CTASection />
+      </main>
+    </>
   );
 };
 

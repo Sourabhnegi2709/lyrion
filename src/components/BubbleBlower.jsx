@@ -6,13 +6,13 @@ const messages = [
   "Wow, great vibe! ✨",
   "Let's make your brand POP! 💥",
   "Innovation starts here 🚀",
-  "Reva loves this energy ❤️",
+  "Lyrion loves this energy ❤️",
   "You're on fire today 🔥",
   "Ready to blow minds? 💭",
-  "Reva = Creativity",
-  "Graphic Designing",
-  "Web Designing",
-  "Brand Promotion",
+  "Lyrion = Cinematic Craft",
+  "Film Production",
+  "Cinematography",
+  "Visual Storytelling",
 ];
 
 export default function BubbleBlower() {

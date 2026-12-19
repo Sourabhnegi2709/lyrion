@@ -35,10 +35,11 @@ const Card = ({
     radius,
     cardWidth,
     cardHeight,
+    angleOffset,
     setCanvasCursor,
     onSelect,
 }) => {
-    const angle = (index / totalCards) * Math.PI * 2;
+    const angle = (index / totalCards) * Math.PI * 2 + angleOffset;
     const x = Math.cos(angle) * radius;
     const z = Math.sin(angle) * radius;
 
@@ -76,12 +77,13 @@ const Experience = ({ projects, onSelect }) => {
     };
     const isMobile = size.width < 640;
     const radius = isMobile ? 1.5 : RADIUS;
+    const angleOffset = isMobile ? Math.PI / 6 : 0;
     const cardWidth = onSelect
-        ? (isMobile ? 1.7 : 2)
-        : (isMobile ? 1.4 : CARD_W);
+        ? (isMobile ? 1.65 : 2)
+        : (isMobile ? 1.5 : CARD_W);
     const cardHeight = onSelect
-        ? (isMobile ? 1.3 : 1.5)
-        : (isMobile ? 1.75 : CARD_H);
+        ? (isMobile ? 1.25 : 1.5)
+        : (isMobile ? 1.9 : CARD_H);
     const initialCameraZ = useRef(camera.position.z);
 
     useMemo(() => {
@@ -186,6 +188,7 @@ const Experience = ({ projects, onSelect }) => {
                     radius={radius}
                     cardWidth={cardWidth}
                     cardHeight={cardHeight}
+                    angleOffset={angleOffset}
                     setCanvasCursor={setCanvasCursor}
                     onSelect={onSelect}
                 />

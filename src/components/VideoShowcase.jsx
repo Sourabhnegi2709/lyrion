@@ -6,8 +6,12 @@ import video4 from "../assets/video4.mp4";
 import video5 from "../assets/video5.mp4";
 import video6 from "../assets/video6.mp4";
 
+<<<<<<< HEAD
 // Optional: add `poster: importedImage` to any item for faster, lighter thumbnails.
 export const videoProjects = [
+=======
+const videoProjects = [
+>>>>>>> 5d5e028 (fnl)
   { id: 1, title: "Event Film", category: "Event", video: video1, duration: "1:24" },
   { id: 2, title: "Live Moments", category: "Event", video: video2, duration: "0:48" },
   { id: 3, title: "Brand Experience", category: "Event", video: video3, duration: "2:15" },
@@ -42,12 +46,22 @@ export default function VideoShowcase({
   title = "Our Projects",
   subtitle = "A selection of recent work — commercials, social content, and brand films",
 }) {
+<<<<<<< HEAD
   const [active, setActive] = useState(START);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false); // paused by the user
   const [inView, setInView] = useState(false); // slider is on screen
   const [near, setNear] = useState(false); // slider is close: start loading
   const [failed, setFailed] = useState({});
+=======
+  const [active, setActive] = useState(2);
+  const [isNearViewport, setIsNearViewport] = useState(
+    () => typeof window === "undefined" || !("IntersectionObserver" in window),
+  );
+  const sectionRef = useRef(null);
+  const videoRefs = useRef([]);
+  const [failedVideos, setFailedVideos] = useState({});
+>>>>>>> 5d5e028 (fnl)
 
   const railRef = useRef(null);
   const cardRefs = useRef([]);
@@ -138,7 +152,29 @@ export default function VideoShowcase({
 
   // Only the centre video ever plays.
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsNearViewport(true);
+        observer.disconnect();
+      },
+      { rootMargin: "300px 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isNearViewport) return;
+
     videoRefs.current.forEach((video, index) => {
+<<<<<<< HEAD
       if (!video || index === active) return;
       video.pause();
       video.muted = true;
@@ -161,11 +197,24 @@ export default function VideoShowcase({
         video.muted = true;
         setMuted(true);
         video.play().catch(() => setPaused(true));
+=======
+      if (!video) return;
+      if (isNearViewport && index === active) {
+        video.play().catch((error) => {
+          if (error.name !== "AbortError") {
+            console.error("Could not play project video:", error);
+          }
+        });
+>>>>>>> 5d5e028 (fnl)
       } else {
         setPaused(true);
       }
     });
+<<<<<<< HEAD
   }, [active, muted, paused, inView, near, failed]);
+=======
+  }, [active, isNearViewport]);
+>>>>>>> 5d5e028 (fnl)
 
   const toggleSound = () => {
     const video = videoRefs.current[active];
@@ -188,6 +237,7 @@ export default function VideoShowcase({
     "flex items-center justify-center rounded-full border border-white/20 bg-black/55 text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F04C0B]";
 
   return (
+<<<<<<< HEAD
     <section
       id="projects"
       aria-labelledby="video-showcase-heading"
@@ -201,6 +251,18 @@ export default function VideoShowcase({
         <div className="mx-auto mb-4 h-1 w-40 rounded-full bg-gradient-to-r from-transparent via-[#F04C0B] to-transparent sm:w-72" />
         <p className="mx-auto max-w-2xl text-sm text-white/60 sm:text-lg">{subtitle}</p>
       </div>
+=======
+    <section ref={sectionRef} id="projects" aria-labelledby="video-showcase-heading" className="bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-14 text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-[#F04C0B]">{eyebrow}</p>
+          <h2 id="video-showcase-heading" className="mb-4 text-5xl font-bold text-charcoal">
+            {title}
+          </h2>
+          <div className="mx-auto mb-4 h-1 w-[260px] rounded-full bg-gradient-to-r from-transparent via-gold to-transparent md:w-[320px]" />
+          <p className="mx-auto max-w-3xl text-xl text-gray-600">{subtitle}</p>
+        </div>
+>>>>>>> 5d5e028 (fnl)
 
       <div className="group/slider relative mt-8 sm:mt-12">
         <div
@@ -274,9 +336,41 @@ export default function VideoShowcase({
                     onClick={() => setFailed((current) => ({ ...current, [project.id]: false }))}
                     className="absolute inset-x-4 top-1/3 rounded-lg bg-black/80 p-3 text-sm font-semibold"
                   >
+<<<<<<< HEAD
                     Video unavailable. Tap to retry.
                   </button>
                 )}
+=======
+                    <div className="relative h-full w-full overflow-hidden rounded-2xl border-4 border-orange-300 bg-slate-950 shadow-lg transition hover:shadow-2xl sm:rounded-3xl">
+                      {failedVideos[project.id] ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setFailedVideos((current) => ({ ...current, [project.id]: false }));
+                          }}
+                          className="absolute inset-0 flex h-full w-full items-center justify-center bg-slate-950 px-6 text-sm font-semibold text-white"
+                        >
+                          Video unavailable. Tap to retry.
+                        </button>
+                      ) : (
+                        <video
+                          ref={(video) => {
+                            videoRefs.current[index] = video;
+                          }}
+                          src={project.video}
+                          loop
+                          muted
+                          controls={index === active}
+                          playsInline
+                          preload={isNearViewport && index === active ? "metadata" : "none"}
+                          src={isNearViewport && index === active ? project.video : undefined}
+                          className="absolute inset-0 h-full w-full object-cover"
+                          onError={() => setFailedVideos((current) => ({ ...current, [project.id]: true }))}
+                        />
+                      )}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/20" />
+>>>>>>> 5d5e028 (fnl)
 
                 {isActive && (
                   <button

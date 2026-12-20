@@ -2,13 +2,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  FaCamera,
-  FaFilm,
-  FaLightbulb,
-  FaHandshake,
-  FaQuoteLeft,
-} from "react-icons/fa";
+import { FaQuoteLeft } from "react-icons/fa";
 
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
@@ -19,22 +13,13 @@ import CTASection from "../components/CTASection";
 import Mission from "../components/Mission";
 import {
   stats,
-  values,
   timeline,
   team,
-  services,
   heroImages,
 } from "../components/siteData";
 import Seo from "../components/Seo";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const iconMap = {
-  camera: FaCamera,
-  film: FaFilm,
-  lightbulb: FaLightbulb,
-  handshake: FaHandshake,
-};
 
 const About = () => {
   const root = useRef(null);

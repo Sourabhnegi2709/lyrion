@@ -4,6 +4,7 @@ import BannerTitle from "./BannerTitle";
 import FocusStatement from "./FocusStatement";
 import LazyThree from "../threed/LazyThree";
 
+
 export default function BannerHero({
   videoSrc = heroVideo,
   agencyName = "LYRION FRAME ART",
@@ -29,13 +30,8 @@ export default function BannerHero({
           aria-hidden="true"
           className="absolute inset-0 z-[1] bg-gradient-to-t from-black/90 via-black/30 to-black/25 sm:from-charcoal/40 sm:via-transparent sm:to-charcoal/10"
         />
-<<<<<<< HEAD
-        <div className="absolute inset-x-0 top-0 z-[20] h-[82svh] lg:h-[62svh] min-h-[23rem] w-full sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:min-h-0 sm:w-[58%]">
-          <Three transparent style={{ height: "100%", width: "100%" }} />
-=======
-        <div className="absolute inset-x-0 top-6 z-[20] h-[62svh] min-h-[23rem] w-full sm:inset-y-0 sm:left-auto sm:right-0 sm:top-0 sm:h-full sm:min-h-0 sm:w-[58%]">
+        <div className="absolute inset-x-0 top-0 z-[20] h-[82svh] min-h-[23rem] w-full sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:min-h-0 sm:w-[58%] hidden">
           <LazyThree transparent style={{ height: "100%", width: "100%" }} />
->>>>>>> 5d5e028 (fnl)
         </div>
 
         <div

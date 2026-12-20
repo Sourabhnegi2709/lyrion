@@ -1,5 +1,3 @@
-import React from "react";
-
 const PopupForm = ({ onClose }) => {
   return (
     // Overlay: This catches clicks on the background

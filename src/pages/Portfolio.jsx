@@ -69,7 +69,6 @@ export default function Portfolio() {
   const closeDialog = () => dialogRef.current?.close();
 
   return (
-<<<<<<< HEAD
     <>
       <Seo
         title="Portfolio | Lyrion Frame Art"
@@ -83,42 +82,6 @@ export default function Portfolio() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_25%,rgba(240,76,11,0.2),transparent_58%)]"
-=======
-    <main className="min-h-screen overflow-hidden bg-[#0b0b0d] text-white">
-      <section
-        aria-labelledby="portfolio-heading"
-        className="relative isolate overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-36"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_25%,rgba(240,76,11,0.2),transparent_58%)]"
-        />
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#F04C0B]">
-            Selected projects
-          </p>
-          <h1
-            id="portfolio-heading"
-            className="text-[clamp(2.5rem,9vw,6rem)] font-bold leading-[0.95] tracking-[-0.05em]"
-          >
-            Stories made
-            <br />
-            <span className="text-[#F04C0B]">to be remembered.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">
-            Explore a few of the identities and visual stories we have brought
-            to life. Drag to rotate, then select a frame to take a closer look.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-4 h-[48svh] min-h-[21rem] max-h-[42rem] w-full max-w-7xl sm:mt-0 sm:h-[62svh] sm:min-h-[30rem]">
-          <LazyThree
-            transparent
-            camera={{ position: [0, 0, 5.5], fov: 50 }}
-            projects={projects}
-            onSelect={setSelectedProject}
-            style={{ height: "100%", width: "100%" }}
->>>>>>> 5d5e028 (fnl)
           />
           <div className="mx-auto max-w-7xl px-5 text-center sm:px-10">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#F04C0B]">
@@ -140,7 +103,7 @@ export default function Portfolio() {
           </div>
 
           <div className="mx-auto mt-4 h-[48svh] min-h-[21rem] max-h-[42rem] w-full max-w-7xl sm:mt-0 sm:h-[62svh] sm:min-h-[30rem]">
-            <Three
+            <LazyThree
               transparent
               camera={{ position: [0, 0, 5.5], fov: 50 }}
               projects={projects}

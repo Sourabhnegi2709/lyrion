@@ -1,12 +1,9 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { Link } from "react-router-dom";
 
 import {
     FaInstagram,
-    FaTimes,
-    FaHeart,
-    FaRegHeart,
     FaYoutube,
     FaLinkedinIn,
 } from "react-icons/fa";
@@ -14,7 +11,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORD = "lyrion";
 const WORD_GLOW_COLORS = ["#d4af37"];
 const quickLinks = [
     { to: "/", label: "Home" },
@@ -32,16 +28,6 @@ export default function Footer() {
     const lettersRef = useRef([]);
     const bigTextRef = useRef(null);
     const colorOrbRef = useRef(null);
-    // const [selectedBadge, setSelectedBadge] = useState(null);
-
-    // Close modal with ESC key
-    useEffect(() => {
-        const handleEsc = (e) => {
-            if (e.key === "Escape") setSelectedBadge(null);
-        };
-        window.addEventListener("keydown", handleEsc);
-        return () => window.removeEventListener("keydown", handleEsc);
-    }, []);
 
     // ── Per-letter drop animation ──────────────────────────────────
     useEffect(() => {
@@ -134,9 +120,6 @@ export default function Footer() {
         });
         return () => animation.kill();
     }, []);
-
-    const openModal = (badge) => setSelectedBadge(badge);
-    const closeModal = () => setSelectedBadge(null);
 
     return (
         <footer className="bg-[#FBF0E9]   text-soft-gray border-t border-black/60">

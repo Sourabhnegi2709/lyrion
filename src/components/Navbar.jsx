@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { FaAngleDown } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
-import logo from "../assets/logo.webp";
+import logo from "../assets/lyrion-logo.png";
 
 const dropdownConfigs = {
     services: {
@@ -176,12 +176,13 @@ export default function Navbar() {
                     <Link
                         to="/"
                         aria-label="Lyrion Frame Arts home"
-                        className="nav-animate-item flex h-16 items-center drop-shadow-[0_2px_5px_rgba(54,69,79,0.55)]"
+                        className="nav-animate-item flex h-12 items-center rounded-xl bg-black px-2"
                     >
                         <img
                             src={logo}
+                            
                             alt="Lyrion Frame Arts"
-                            className="h-12 w-auto max-w-[118px] object-contain sm:h-14 sm:max-w-[132px]"
+                            className="h-20 w-auto max-w-[180px] object-contain"
                         />
                     </Link>
 
@@ -306,13 +307,13 @@ export default function Navbar() {
                     <Link
                         to="/"
                         aria-label="Lyrion Frame Arts home"
-                        className="flex h-16 items-center"
+                        className="flex h-16 items-center rounded-xl bg-black px-2"
                         onClick={closeMobile}
                     >
                         <img
                             src={logo}
                             alt="Lyrion Frame Arts"
-                            className="h-14 w-auto max-w-[112px] object-contain"
+                            className="h-16 w-auto max-w-[150px] object-contain"
                         />
                     </Link>
                     <button

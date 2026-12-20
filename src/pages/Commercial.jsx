@@ -1,4 +1,5 @@
 import ServiceLanding from "../components/ServiceLanding";
+import Seo from "../components/Seo";
 import { heroImages } from "../components/siteData";
 
 const page = {
